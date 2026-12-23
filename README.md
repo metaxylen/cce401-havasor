@@ -29,4 +29,4 @@ Node-RED (data collection), DuckDB (storage and analysis), Gemini (language unde
 ## Planned data sources
 
 - [Open-Meteo](https://open-meteo.com/): air quality (PM2.5 and PM10, which are CAMS model estimates rather than sensor readings) and historical weather.
-- [havaizleme.gov.tr](https://www.havaizleme.gov.tr/): official station measurements for comparison. Bulk download is not yet verified.
+- [havaizleme.gov.tr](https://havaizleme.gov.tr/): official station measurements for comparison. Bulk download is not yet verified.
