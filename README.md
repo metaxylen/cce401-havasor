@@ -8,7 +8,7 @@ An AI-assisted air quality and weather assistant for cities in Turkey. A CCE 401
 
 Open your AI coding tool (Claude Code, Codex, Cursor or similar) and paste this:
 
-> Clone https://github.com/metaxylen/cce401-havasor, read AGENTS.md, set me up, then guide me through my fit research and my plan: how my technology fits HavaSor and what I will build. Ask me which technology is mine.
+> Clone https://github.com/metaxylen/cce401-havasor, read AGENTS.md, set me up, then guide me through my fit research and my plan: how my technology fits HavaSor and what I will build. Ask my name, find my technology and folder name in the table in README.md, and ask me to confirm them.
 
 Answer its questions in your own words. The assistant handles git, writes both files into your folder and explains them to you. They are shared with the team after you say OK. You only sign in to GitHub yourself when asked.
 
@@ -45,18 +45,20 @@ Example: "İstanbul mu daha kirli, İzmir mi?" (Which is more polluted, Istanbul
 
 ## Technologies in the group
 
-| Technology | Possible role |
-|---|---|
-| Node-RED | data collection |
-| DuckDB | storage and analysis |
-| Google AI Studio (Gemini) | language understanding |
-| LangGraph | assistant steps |
-| MCP | tool access |
-| ChromaDB | document search |
-| FastAPI | backend |
-| Streamlit | chat and charts |
-| uv | Python packages |
-| ARTEX | AI security topic |
+| Technology | Owner | Folder | Possible role |
+|---|---|---|---|
+| Node-RED | Abdurrahim | `abdurrahim` | data collection |
+| DuckDB | İbrahim | `ibrahim` | storage and analysis |
+| Google AI Studio (Gemini) | Zehra | `zehra` | language understanding |
+| LangGraph | Azra | `azra` | assistant steps |
+| MCP | Alparslan | [`alparslan`](alparslan/README.md) | tool access |
+| ChromaDB | Vural | `vural` | document search |
+| FastAPI | Tuğba | `tugba` | backend |
+| Streamlit | Kudret | `kudret` | chat and charts |
+| uv | Abdullah | `abdullah` | Python packages |
+| ARTEX | Emirhan | `emirhan` | AI security topic |
+
+"Possible role" is only a proposal: each owner decides and builds their own part.
 
 ## Possible data sources
 

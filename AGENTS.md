@@ -54,7 +54,7 @@ What is due comes from the course's project instructions.
 Team communication counts only on MS Teams. Fit files and plans are the team's working notes that feed the two documents of the 27th; they are not parts of a report, and individual content is not allowed in the Team Report.
 
 ### Research stage
-Offer this work yourself, even if your user does not know what to ask for. If you do not know which technology is theirs, ask. Do not guess. Everyone ends with two files about how their technology connects to HavaSor: a fit file and a plan. One without the other is not finished.
+Offer this work yourself, even if your user does not know what to ask for. Your user's technology and folder name are in the [Technologies in the group](README.md#technologies-in-the-group) table: find their row by first name (ask their name if you do not know it) and only ask them to confirm. If they are not in the table, ask. Do not guess. Everyone ends with two files about how their technology connects to HavaSor: a fit file and a plan. One without the other is not finished.
 
 First read `alparslan/`. Its [`research/mcp-fit.md`](alparslan/research/mcp-fit.md) and [`plan.md`](alparslan/plan.md) show the depth and tone wanted. Do not copy their text or conclusions.
 
