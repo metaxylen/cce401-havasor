@@ -11,7 +11,7 @@ From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
 uv run --directory alparslan/demo streamlit run app.py
 ```
 
-The first run downloads the Python packages. After that it needs no internet and no API key.
+The first run downloads the Python packages, and the first page can take up to a minute to appear, so open it once before showing it. After that it starts quickly and needs no internet and no API key.
 
 ## What is here
 | File | What it does |
