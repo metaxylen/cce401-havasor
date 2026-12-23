@@ -3,7 +3,7 @@
 Everything here is a proposal, and the team decides. The reasons behind it, including where MCP is not needed, are in [research/mcp-fit.md](research/mcp-fit.md).
 
 ## Direction
-The screen comes first and MCP stays basic: a few read-only tools that really answer, and a screen that shows it.
+MCP stays basic: a few read-only tools that really answer, and a demo screen that shows it. The screen is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.
 
 ![HavaSor demo screen](demo/screenshot.png)
 
@@ -14,13 +14,13 @@ question -> matching (Gemini later) -> MCP client -> MCP server -> data file (Du
 I built a first version in [demo/](demo/README.md): a map of the 81 province centres, a question box, and a strip showing which MCP tool was called and what came back. It matches questions by keywords, not with AI, and refuses what it does not understand.
 
 ## Tasks
-Status on 23 December 2026.
+Status on 24 December 2026.
 
 | # | Task and result | By | Status | Waits on |
 |---|---|---|---|---|
 | 1-4 | Research: what Open-Meteo gives, where MCP fits, a throwaway server test, risks | 23 Dec | `done`: [research/](research/mcp-fit.md) | none |
 | 9-10 | `air_summary` and `compare_cities` answer from real data, plus `air_map` for the map | 29 Dec | `done`: [server.py](demo/server.py), from a stored file, not the team table yet | none |
-| 14 | Demo screen in Streamlit | 3 Jan | `done`: [demo/](demo/README.md), improved after a review | none |
+| 14 | My MCP demo screen in Streamlit | 3 Jan | `done`: [demo/](demo/README.md), improved after a review | none |
 | 5 | Write the MCP part of the team report | 27 Dec | `todo` | none |
 | 6 | Show the screen and agree on cities, dates and example questions | 27 Dec | `todo` | the team |
 | 12 | Gemini picks the tool from a Turkish question, instead of my keyword matching | 31 Dec | `todo` | LangGraph and Gemini |
@@ -38,13 +38,13 @@ Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`), dates `YY
 |---|---|---|
 | LangGraph and Gemini | the model to call my tools | `air_summary(city, start, end, group_by)`, `compare_cities(cities, start, end)`, `air_map(start, end)` |
 | DuckDB and Node-RED | an hourly table `air`: `city`, `time`, `pm2_5`, `pm10` | the queries the tools run |
-| Streamlit | agreement on whose screen this becomes | the demo screen as a starting point |
+| Streamlit | the project's real screen is their part | my demo, to build on or ignore |
 | uv | one shared project | `mcp==2.4.1`, `streamlit==1.69.0` |
 
 ## Open questions for the team
-- Is this screen the one we show, and who keeps it?
 - Do we accept model estimates, or do we also need station data?
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2026-12-24: The screen in `demo/` is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.
 - 2026-12-23: The screen comes first and MCP stays basic, because the running screen is what shows the work. Fewer tasks, all 81 province centres instead of three, a third tool `air_map`, city names with Turkish characters, a data file instead of DuckDB for now, and stdio instead of FastAPI mounting.

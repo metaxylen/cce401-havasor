@@ -2,7 +2,7 @@
 
 My part of the group is MCP (Model Context Protocol): how the assistant reaches our data and documents.
 
-Start with [plan.md](plan.md). The running screen is in [demo/](demo/README.md). The details are in `research/`:
+Start with [plan.md](plan.md). [demo/](demo/README.md) is my demo of MCP, not the project's final screen: that belongs to the Streamlit teammate, who may build on mine or start fresh. The details are in `research/`:
 
 - [data.md](research/data.md): what Open-Meteo really gives us, with requests and numbers
 - [mcp-fit.md](research/mcp-fit.md): what MCP adds, which tools, which transport, existing servers

@@ -40,7 +40,7 @@ If any check fails, leave `main` as it is and tell the user why.
 Work in your user's folder. Change another person's folder or shared files (README.md, this file) only when your user asks, and tell them you did. The one other case is leaving a suggestion (see Plans that fit together), with your user's OK.
 
 ## Stages
-- **Until 27 December 2026:** research only. Everyone works out how their technology connects to HavaSor, then the team writes the report (problem, solution plan, role chart).
+- **Until 27 December 2026:** research; small demos inside your own folder are fine. Everyone works out how their technology connects to HavaSor, then the team writes the report (problem, solution plan, role chart).
 - **Until 3 January 2027:** a working prototype. Rules for code (layout, running, tests) get added here when that stage starts.
 
 ### Research stage

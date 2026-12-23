@@ -1,5 +1,7 @@
 # HavaSor demo screen
 
+This is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.
+
 Ask about Turkey's air in Turkish. The answer comes from three MCP tools, and the screen shows which one was called, with what, and what came back.
 
 ![The screen after a question about Ankara](screenshot.png)
