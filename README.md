@@ -21,10 +21,13 @@ One folder per person. Use your first name in lowercase, without Turkish charact
 ```
 <yourname>/
   README.md    what is in the folder
-  plan.md      what you will build, based on your fit file
+  plan.md      what you will build, as tasks with their status
   research/
     <technology>-fit.md    how your technology fits HavaSor and why, with sources
+  suggestions/    from-<name>.md, proposals from teammates about your plan (only when there are some)
 ```
+
+Each `plan.md` shows that person's progress: open it to see which tasks are done, in progress or blocked.
 
 Working rules are in [AGENTS.md](AGENTS.md).
 

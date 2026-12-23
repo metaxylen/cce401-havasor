@@ -14,7 +14,28 @@ Streamlit -> LangGraph + Gemini -> MCP tools (inside FastAPI) -> DuckDB / Chroma
                                    Node-RED -> FastAPI -> DuckDB
 ```
 
-## What I could build (Idea)
+## Tasks
+Status on 23 December 2026. There is no HavaSor code yet. The server in task 3 was a throwaway test and is not in this repo.
+
+The first version for 3 January is small: 3 cities, one year, two tools (`air_summary`, `compare_cities`), tested without a model first. Dates and tasks that are not done are my proposal (Idea).
+
+| # | Task and result | By | Status | Waits on |
+|---|---|---|---|---|
+| 1 | Check what Open-Meteo gives for three cities | 23 Dec | `done`: [data.md](research/data.md) | none |
+| 2 | Work out where MCP fits and what tools and transport to suggest | 23 Dec | `done`: [mcp-fit.md](research/mcp-fit.md) | none |
+| 3 | Test a throwaway MCP server inside FastAPI, and the risk of free SQL | 23 Dec | `done`: [tests.md](research/tests.md) | none |
+| 4 | List what can go wrong and how to protect against it | 23 Dec | `done`: [risks.md](research/risks.md) | none |
+| 5 | Write the MCP part of the team report | 27 Dec | `todo` | none |
+| 6 | Agree with the team on cities, dates and the example questions | 27 Dec | `todo` | the team, mainly LangGraph and Gemini |
+| 7 | Agree on the table columns and the one database connection | 28 Dec | `todo` | DuckDB, FastAPI |
+| 8 | Add my pinned packages to the shared project | 28 Dec | `todo` | uv |
+| 9 | `air_summary` answers from a test script, with unit, source and hour count | 29 Dec | `todo` | DuckDB and Node-RED (filled table), tasks 6 to 8 |
+| 10 | `compare_cities` answers from the same test script | 29 Dec | `todo` | DuckDB and Node-RED (filled table), task 9 |
+| 11 | Both tools are mounted at `/mcp` and a test client can call them | 30 Dec | `todo` | FastAPI |
+| 12 | The assistant calls both tools from a Turkish question | 31 Dec | `todo` | LangGraph and Gemini |
+| 13 | Check 10 example answers by hand and write down the results | 2 Jan | `todo` | LangGraph and Gemini |
+
+## Tools I could build (Idea)
 A few fixed, read-only tools. The model picks a tool and fills in the city and dates. It does not write SQL.
 
 | Tool | Answers |
@@ -28,27 +49,29 @@ A few fixed, read-only tools. The model picks a tool and fills in the city and d
 Every answer carries the unit, the source, the number of hours used and the words "model estimate".
 
 ## What I need and what I give
+On 23 December nobody else has a plan in the repo, so all of this is my assumption (Idea). If your plan says something different, leave me a suggestion.
 
-| Teammate | I need | I give |
-|---|---|---|
-| Node-RED | new data sent to FastAPI, not written to the file directly | the fields I expect |
-| DuckDB | one table: city, time, PM2.5, PM10, temperature, rain, wind | the queries the tools run |
-| ChromaDB | a search function that returns text and source | it wrapped as a tool |
-| FastAPI | one app that holds the database connection | the MCP mount code |
-| LangGraph and Gemini | which questions must work | tool names and input schemas |
-| Streamlit | what a chart needs | rows as structured data |
-| uv | one pinned project | my package versions |
-| ARTEX / security | try to break the tools | the list in [risks.md](research/risks.md) |
+Shared names I assume:
+- Cities: `Ankara`, `Istanbul`, `Izmir`, stored without Turkish characters.
+- Dates: 2025-12-01 to 2026-11-30, hourly, `Europe/Istanbul` time.
+- One DuckDB table `air`: `city`, `time`, `pm2_5` and `pm10` (µg/m³), `temperature_2m` (°C), `precipitation` (mm), `wind_speed_10m` (km/h). The value names are Open-Meteo's.
 
-## Small first version, for 3 January (Idea)
-3 cities, one year, two tools (`air_summary`, `compare_cities`), tested without a model first.
-
-1. 28 to 29 December: the table is filled, both tools work from a test script.
-2. 30 to 31 December: mounted in FastAPI, LangGraph calls them.
-3. 1 to 2 January: check 10 example answers by hand.
+| Teammate | I need | I give | By |
+|---|---|---|---|
+| Node-RED | hourly rows with the names above, sent to a FastAPI endpoint (name to be agreed), not written to the database file directly | the field list above | 28 Dec |
+| DuckDB | the `air` table, filled for the three cities | the queries the tools run | 28 Dec |
+| FastAPI | one app that holds the only database connection and lets me mount at `/mcp` | the MCP mount code (Streamable HTTP) | 28 to 30 Dec |
+| uv | one project on Python 3.12 | my packages: `mcp==2.4.1`, `langchain[mcp]` (beta); tested with DuckDB 2.0.1 and FastAPI 0.168.4 | 28 Dec |
+| LangGraph and Gemini | the example questions that must work; they call my tools through `langchain[mcp]` | `air_summary(city, start, end, group_by)` and `compare_cities(cities, start, end)`; dates as `YYYY-MM-DD`, both included; `group_by` is `day` or `month` | questions 27 Dec, calls 31 Dec |
+| Streamlit | which fields a chart needs | rows as structured data: `period` or `city`, `pm2_5_mean`, `pm10_mean`, `hours`, plus unit, source and "model estimate" | 31 Dec |
+| ChromaDB | a `search(question)` function that returns text and source | it wrapped as the tool `search_guides` | after the first version |
+| ARTEX / security | try to break the tools | the list in [risks.md](research/risks.md) | 2 Jan |
 
 ## Open questions for the team
 - Which cities, and which date range?
 - Do we accept model estimates, or do we also need station data?
 - Do we need MCP to be used from another app (Claude, an editor) in the demo? That is its main benefit.
 - Who turns "İstanbul", "istanbul" and "Istanbul" into one city? I would do it in the tool.
+
+## Changes
+No change of direction yet.
