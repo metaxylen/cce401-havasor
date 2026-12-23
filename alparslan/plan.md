@@ -3,6 +3,8 @@
 Everything here is a proposal. The first project draft is only a draft, and the team decides.
 
 ## How MCP connects to HavaSor
+MCP (Model Context Protocol) is a common way for an AI assistant to use tools: a tool is a function we write once, and any app that speaks MCP can find it and call it.
+
 The user asks a question in Turkish. The assistant should not invent numbers, so it calls a tool that reads them from our database. I would build those tools as one MCP server, mounted inside our FastAPI app:
 
 ```
