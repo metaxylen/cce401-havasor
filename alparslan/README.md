@@ -1,0 +1,12 @@
+# Alparslan's folder (MCP)
+
+My part of the group is MCP (Model Context Protocol): how the assistant reaches our data and documents.
+
+Start with [plan.md](plan.md). The details are in `research/`:
+
+- [data.md](research/data.md): what Open-Meteo really gives us, with requests and numbers
+- [mcp-fit.md](research/mcp-fit.md): what MCP adds, which tools, which transport, existing servers
+- [tests.md](research/tests.md): what I ran and what happened
+- [risks.md](research/risks.md): what can go wrong
+
+Labels used in the notes: **Tested** (I ran it), **Read** (from a linked page), **Idea** (my proposal, the team decides).
