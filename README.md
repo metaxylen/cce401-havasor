@@ -2,31 +2,59 @@
 
 An AI-assisted air quality and weather assistant for cities in Turkey. A CCE 401 team project.
 
-**Status:** planning stage. There is no code yet.
+**Stage:** research, until 27 December 2026. There is no code yet. The report is due on the 27th and the working prototype on 3 January 2027.
 
-## The problem
+## I don't know git, what do I do?
+
+Open your AI coding tool (Claude Code, Codex, Cursor or similar) and paste this:
+
+> Clone https://github.com/metaxylen/cce401-havasor, read AGENTS.md, set me up and create my folder.
+
+Then say what you want in your own words, for example "research how my technology fits this project and save it". The assistant handles git. You only sign in to GitHub yourself when asked.
+
+No AI tool? After you get the invitation, open the repository on GitHub, choose **Add file > Upload files**, drag in a folder with your name, and commit directly to `main`. Upload only into your own folder.
+
+## Folders
+
+One folder per person. Use your first name in lowercase, without Turkish characters or spaces. [`alparslan/`](alparslan/README.md) is an example you can copy.
+
+```
+<yourname>/
+  README.md    what is in the folder
+  plan.md      how your technology connects to HavaSor
+  research/    short notes with sources
+```
+
+Working rules are in [AGENTS.md](AGENTS.md).
+
+## The idea
 
 Air pollution data is public, but it mostly comes as tables and numbers. Someone who does not know SQL or programming cannot easily get an answer from it.
 
-## Planned features
+These points come from a first draft. The team can change any of them.
 
-- Ask questions in everyday Turkish.
-- The assistant turns the question into a database query, finds the actual numbers and answers with a chart.
-- Explain topics such as what PM2.5 is and how it affects health, using health guideline documents.
+- Ask questions in everyday Turkish and get real numbers with a chart.
+- Explain topics such as what PM2.5 is, using health guideline documents.
+- Start small: 3 to 5 cities, one year of data, about 10 example questions.
 
-Example questions:
+Example: "İstanbul mu daha kirli, İzmir mi?" (Which is more polluted, Istanbul or Izmir?)
 
-- "Ankara'da hava en çok hangi ay kirliydi?" (In which month was Ankara's air most polluted?)
-- "İstanbul mu daha kirli, İzmir mi?" (Which is more polluted, Istanbul or Izmir?)
-- "Rüzgârlı günlerde hava daha mı temiz oluyor?" (Is the air cleaner on windy days?)
+## Technologies in the group
 
-The first version is meant to stay small: 3 to 5 cities, one year of data and about 10 example questions.
+| Technology | Possible role |
+|---|---|
+| Node-RED | data collection |
+| DuckDB | storage and analysis |
+| Google AI Studio (Gemini) | language understanding |
+| LangGraph | assistant steps |
+| MCP | tool access |
+| ChromaDB | document search |
+| FastAPI | backend |
+| Streamlit | chat and charts |
+| uv | Python packages |
+| ARTEX | AI security topic |
 
-## Planned technologies
+## Possible data sources
 
-Node-RED (data collection), DuckDB (storage and analysis), Gemini (language understanding), LangGraph (assistant steps), MCP (tool access), ChromaDB (document search), FastAPI (backend), Streamlit (chat and charts), uv (Python packages).
-
-## Planned data sources
-
-- [Open-Meteo](https://open-meteo.com/): air quality (PM2.5 and PM10, which are CAMS model estimates rather than sensor readings) and historical weather.
+- [Open-Meteo](https://open-meteo.com/): air quality and historical weather. The air quality values are model estimates, not sensor readings.
 - [havaizleme.gov.tr](https://havaizleme.gov.tr/): official station measurements for comparison. Bulk download is not yet verified.
