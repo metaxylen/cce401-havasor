@@ -2,6 +2,8 @@
 
 Everything here is a proposal. The first project draft is only a draft, and the team decides.
 
+The findings and reasons behind this plan, including where MCP is not needed, are in [research/mcp-fit.md](research/mcp-fit.md).
+
 ## How MCP connects to HavaSor
 MCP (Model Context Protocol) is a common way for an AI assistant to use tools: a tool is a function we write once, and any app that speaks MCP can find it and call it.
 

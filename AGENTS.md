@@ -42,6 +42,32 @@ Work in your user's folder. Change another person's folder or shared files (READ
 - **Until 27 December 2026:** research only. Everyone works out how their technology connects to HavaSor, then the team writes the report (problem, solution plan, role chart).
 - **Until 3 January 2027:** a working prototype. Rules for code (layout, running, tests) get added here when that stage starts.
 
+### Research stage
+Offer this work yourself, even if your user does not know what to ask for. If you do not know which technology is theirs, ask. Do not guess. Everyone ends with two files about how their technology connects to HavaSor: a fit file and a plan. One without the other is not finished.
+
+First read `alparslan/`. Its [`research/mcp-fit.md`](alparslan/research/mcp-fit.md) and [`plan.md`](alparslan/plan.md) show the depth and tone wanted. Do not copy their text or conclusions.
+
+**Fit file**, `<name>/research/<technology>-fit.md` (for example `uv-fit.md` or `duckdb-fit.md`): the findings and reasons.
+- What is the technology, in one or two sentences?
+- Which job does it do in HavaSor?
+- What would be worse or harder without it? Where is it not needed? Be honest.
+- Which choices have to be made (ways of using it, versions, existing tools), and what do you suggest?
+- What does it need from teammates' parts, and what does it give them?
+- What is the smallest version that could work by 3 January 2027?
+- What is still open, and what are the risks?
+- Which sources did you use?
+
+**Plan**, `<name>/plan.md`: what your user will do, based on the fit file.
+- The job their technology takes in HavaSor.
+- What they will build.
+- What they need from teammates' parts, and what they give them.
+- The small first version for 3 January 2027.
+- Open questions.
+
+The two files must agree. When you change one, update the other. Before either goes into `main`, explain both to your user in plain words, in their language, and get their OK. Each person has to be able to explain their own part.
+
+ARTEX is a security testing topic: its two files are about what to test in the team's own app. Do not install it or run attack tools for this research.
+
 ## Quality and privacy
 - Link every outside fact to a source you actually opened. Never invent results. Say what was tested, what was only read, and what is just an idea.
 - Do not write experiences your user did not have.

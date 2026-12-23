@@ -8,21 +8,22 @@ An AI-assisted air quality and weather assistant for cities in Turkey. A CCE 401
 
 Open your AI coding tool (Claude Code, Codex, Cursor or similar) and paste this:
 
-> Clone https://github.com/metaxylen/cce401-havasor, read AGENTS.md, set me up and create my folder.
+> Clone https://github.com/metaxylen/cce401-havasor, read AGENTS.md, set me up, then guide me through my fit research and my plan: how my technology fits HavaSor and what I will build. Ask me which technology is mine.
 
-Then say what you want in your own words, for example "research how my technology fits this project and save it". The assistant handles git. You only sign in to GitHub yourself when asked.
+Answer its questions in your own words. The assistant handles git, writes both files into your folder and explains them to you. They are shared with the team after you say OK. You only sign in to GitHub yourself when asked.
 
 No AI tool? After you get the invitation, open the repository on GitHub, choose **Add file > Upload files**, drag in a folder with your name, and commit directly to `main`. Upload only into your own folder.
 
 ## Folders
 
-One folder per person. Use your first name in lowercase, without Turkish characters or spaces. [`alparslan/`](alparslan/README.md) is an example you can copy.
+One folder per person. Use your first name in lowercase, without Turkish characters or spaces. [`alparslan/`](alparslan/README.md) is an example of the shape; write your own content. The fit file and the plan are both needed, and they must agree.
 
 ```
 <yourname>/
   README.md    what is in the folder
-  plan.md      how your technology connects to HavaSor
-  research/    short notes with sources
+  plan.md      what you will build, based on your fit file
+  research/
+    <technology>-fit.md    how your technology fits HavaSor and why, with sources
 ```
 
 Working rules are in [AGENTS.md](AGENTS.md).
