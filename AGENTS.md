@@ -40,8 +40,18 @@ If any check fails, leave `main` as it is and tell the user why.
 Work in your user's folder. Change another person's folder or shared files (README.md, this file) only when your user asks, and tell them you did. The one other case is leaving a suggestion (see Plans that fit together), with your user's OK.
 
 ## Stages
-- **Until 27 December 2026:** research; small demos inside your own folder are fine. Everyone works out how their technology connects to HavaSor, then the team writes the report (problem, solution plan, role chart).
-- **Until 3 January 2027:** a working prototype. Rules for code (layout, running, tests) get added here when that stage starts.
+What is due comes from the course's project instructions.
+
+- **Until 27 December 2026:** research; small demos inside your own folder are fine. Everyone works out how their technology connects to HavaSor and presents it to the team (5–7 minutes). Due on the 27th, two team documents:
+  - **Team Problem Definition and Solution Plan:** the selected technology or technologies, a real problem, scope, constraints, data needs and possible scenarios.
+  - **Team Role Allocation Chart**, with rules for role changes.
+- **Until 3 January 2027:** a working prototype, with weekly team meetings and weekly **Sprint Reports**: what was learned, what was attempted and failed, decisions and reasons, new learning needs. Missing ones cost the team points. Rules for code (layout, running, tests) get added here when this stage starts. Due on 3 January:
+  - **Prototype / Product File:** Working prototype proposal; Technical documentation (architecture, flows, data, limitations); Use-case description; Technical and ethical risk assessment.
+  - **Team Report:** Description of the team's working process; Role assignments and the rationale for any changes; Team communication, conflict, and resolution strategies; Evaluation of the selected technology's adaptability; Overall assessment of the project process; Summary of weekly sprint reports.
+  - **Individual Reflection Report:** each student writes their own, personally. It does not go in this public repo.
+  - A final presentation.
+
+Team communication counts only on MS Teams. Fit files and plans are the team's working notes that feed the two documents of the 27th; they are not parts of a report, and individual content is not allowed in the Team Report.
 
 ### Research stage
 Offer this work yourself, even if your user does not know what to ask for. If you do not know which technology is theirs, ask. Do not guess. Everyone ends with two files about how their technology connects to HavaSor: a fit file and a plan. One without the other is not finished.
@@ -93,6 +103,8 @@ Nobody should end up building toward a different end than the others.
 If a technology you depend on has no plan yet, write your assumption in your user's plan and mark the task as waiting on it. Tell your user what does not fit.
 
 **Your side first.** If the fix belongs in your user's plan, change it there, under the rules above.
+
+**Teams too.** Communication counts only on MS Teams, so the people themselves also share each suggestion and decision from the repo in the Teams channel.
 
 **Their side.** Never edit a teammate's plan. With your user's OK, leave a suggestion in `<teammate>/suggestions/from-<name>.md` (`<name>` is your user; one file per sender, newest entry last):
 

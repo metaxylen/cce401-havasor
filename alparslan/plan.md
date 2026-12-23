@@ -21,7 +21,6 @@ Status on 24 December 2026.
 | 1-4 | Research: what Open-Meteo gives, where MCP fits, a throwaway server test, risks | 23 Dec | `done`: [research/](research/mcp-fit.md) | none |
 | 9-10 | `air_summary` and `compare_cities` answer from real data, plus `air_map` for the map | 29 Dec | `done`: [server.py](demo/server.py), from a stored file, not the team table yet | none |
 | 14 | My MCP demo screen in Streamlit | 3 Jan | `done`: [demo/](demo/README.md), improved after a review | none |
-| 5 | Write the MCP part of the team report | 27 Dec | `todo` | none |
 | 6 | Show the screen and agree on cities, dates and example questions | 27 Dec | `todo` | the team |
 | 12 | Gemini picks the tool from a Turkish question, instead of my keyword matching | 31 Dec | `todo` | LangGraph and Gemini |
 | 7 | Read the team's DuckDB table behind the same three tools | 2 Jan | `todo` | DuckDB, Node-RED |
@@ -46,5 +45,6 @@ Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`), dates `YY
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2026-12-24: Removed task 5, an MCP part of the team report: the course does not allow individual content in the Team Report.
 - 2026-12-24: The screen in `demo/` is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.
 - 2026-12-23: The screen comes first and MCP stays basic, because the running screen is what shows the work. Fewer tasks, all 81 province centres instead of three, a third tool `air_map`, city names with Turkish characters, a data file instead of DuckDB for now, and stdio instead of FastAPI mounting.

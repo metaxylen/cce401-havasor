@@ -2,7 +2,7 @@
 
 An AI-assisted air quality and weather assistant for cities in Turkey. A CCE 401 team project.
 
-**Stage:** research, until 27 December 2026. There is no code yet. The report is due on the 27th and the working prototype on 3 January 2027.
+**Stage:** research, until 27 December 2026. The only code so far is demos in personal folders. Due on the 27th: the Team Problem Definition and Solution Plan and the Team Role Allocation Chart. Due on 3 January 2027: the working prototype, the Team Report, each student's Individual Reflection Report and a final presentation. Details are in [AGENTS.md](AGENTS.md#stages).
 
 ## I don't know git, what do I do?
 
