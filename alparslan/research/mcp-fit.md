@@ -27,6 +27,8 @@ So MCP is worth it here because it is my technology to learn and because other c
 - **Idea:** Streamable HTTP, mounted in FastAPI at `/mcp`, as in the [SDK ASGI guide](https://py.sdk.modelcontextprotocol.io/run/asgi/). stdio would start a second process, and that process cannot open the DuckDB file while another one is writing (Tested).
 - **Idea:** pin `mcp==2.4.1`, released 23 December 2026 ([PyPI](https://pypi.org/project/mcp/)).
 
+**First demo (23 December):** [demo/](../demo/README.md) uses stdio and a stored data file, which is the least code that really goes through MCP. It has three fixed tools, `air_summary`, `compare_cities` and `air_map`. The DuckDB limit above applies again once the tools read a database that another process writes.
+
 ## Connecting LangGraph and Gemini
 - `langchain-mcp-adapters` says it is [no longer maintained](https://github.com/langchain-ai/langchain-mcp-adapters). Its 0.3.2 release requires `mcp<2`, and 0.3.1 with `mcp` 2.4.1 failed on import (Tested).
 - The replacement is [`langchain[mcp]`](https://docs.langchain.com/oss/python/langchain/mcp), still marked beta. It listed and called my tool (Tested, without a model).

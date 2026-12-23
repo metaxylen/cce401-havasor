@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<style>
+:root{--ink:#14222e;--soft:#4d6272;--line:#d5e0e5;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);background:transparent;padding:2px}
+h2{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:var(--soft)}
+#answer{border-radius:16px;padding:12px 22px;position:relative;overflow:hidden;animation:rise .45s ease both}
+#answer h1{font-size:clamp(22px,2.3vw,29px);line-height:1.2;font-weight:800;letter-spacing:-.015em}
+#answer p{font-size:14.5px;line-height:1.45;margin-top:3px;max-width:110ch}
+#answer .note{font-size:13px;margin-top:6px;opacity:.85}
+.grid{display:grid;align-items:start;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--ink);background:#fff;color:var(--ink);
+  border-radius:99px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--ink);color:#fff}
+svg{display:block;width:100%;overflow:visible}
+#map{margin-top:10px}
+#map path{stroke:#fff;stroke-width:.9;animation:fill .5s ease both;transition:fill .35s}
+#map path:hover{stroke:var(--ink);stroke-width:1.8}
+#map path.on{stroke:var(--ink);stroke-width:2.6}
+#map text{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+@keyframes fill{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .6s ease both}
+.legend{margin-top:10px;max-width:460px}
+.ramp{height:10px;border-radius:5px}
+.ticks{position:relative;height:30px;font-size:11px;color:var(--soft)}
+.ticks span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap}
+.ticks span.who::before{content:"";position:absolute;left:50%;top:-14px;height:12px;width:2px;background:var(--ink)}
+#tip{position:fixed;display:none;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;border-radius:8px;
+  padding:6px 10px;pointer-events:none;z-index:5;white-space:nowrap}
+.mcp{background:#11283a;color:#eaf2f6;border-color:#11283a}
+.mcp .sub{color:#a9c0cf}
+.steps{margin-top:8px;list-style:none}
+.steps li{position:relative;padding:0 0 7px 30px;font-size:13px;line-height:1.45}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;
+  background:#7fd4c1;color:#11283a;font-size:11px;font-weight:800;text-align:center;line-height:20px;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:#35566d}
+.steps li{animation:rise .35s ease both}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px}
+.call{display:block;background:#1d3b52;border-radius:8px;padding:7px 9px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.call b{color:#7fd4c1}
+details{margin-top:2px;font-size:12px}
+summary{cursor:pointer;color:#7fd4c1}
+pre{max-height:220px;overflow:auto;background:#0b1c29;border-radius:8px;padding:8px;margin-top:6px}
+footer{font-size:11px;line-height:1.55;color:var(--soft);margin-top:10px}
+footer a{color:inherit}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}#answer{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<section id="answer"></section>
+<div class="grid">
+  <section class="card">
+    <div class="head"><div><h2 id="mapTitle"></h2><div class="sub" id="mapSub"></div></div>
+      <button id="play" type="button">▶ Yılı oynat</button></div>
+    <svg id="map" role="img" aria-label="Türkiye illerinde PM2.5 haritası"></svg>
+    <div class="legend"><div class="sub">PM2.5, µg/m³: açık renk temiz, koyu renk kirli</div>
+      <div class="ramp" id="ramp"></div><div class="ticks" id="ticks"></div></div>
+  </section>
+  <div class="side">
+    <section class="card"><h2 id="chartTitle"></h2><div class="sub" id="chartSub"></div><div id="chart"></div></section>
+    <section class="card mcp"><h2>Bu cevap MCP üzerinden geldi</h2>
+      <div class="sub" id="mcpSub"></div>
+      <ol class="steps" id="steps"></ol></section>
+  </div>
+</div>
+<footer>
+  Değerler ölçüm değil <b>model tahminidir</b> (il merkezinin bulunduğu yaklaşık 11 km’lik hücre).
+  Hava verisi: <a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a> (CC BY 4.0), CAMS ENSEMBLE:
+  METEO FRANCE, Ineris, Aarhus University, MET Norway, FZ Jülich, IEP-NRI, KNMI, TNO, SMHI, FMI, ENEA, BSC (2022):
+  CAMS European air quality forecasts, ENSEMBLE data. Copernicus Atmosphere Monitoring Service (CAMS) ADS.
+  Harita sınırları: Natural Earth (kamu malı). İl merkezi koordinatları: GeoNames (CC BY 4.0).
+  Soruyu anlama kısmı yapay zekâ değil, anahtar kelime eşleştirmesidir.
+</footer>
+<div id="tip"></div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs={}, text) => {
+  const svg = ['svg','path','rect','line','text','g','circle','polyline','title'].includes(tag);
+  const node = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const MONTHS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const LONG = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const monthShort = p => MONTHS[+p.slice(5,7)-1];
+const monthLong = p => LONG[+p.slice(5,7)-1] + ' ' + p.slice(0,4);
+const fmt = v => v.toFixed(1).replace('.', ',');
+
+/* One scale for the whole screen: pale sky (clean) to smog brown and plum (dirty). */
+const STOPS = [[0,'#e6f5f9'],[5,'#bfe6e1'],[8,'#cbe0a6'],[11,'#f0d772'],[15,'#eca84c'],[20,'#cb663a'],[28,'#94303e'],[45,'#431437']];
+const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+function colour(v){
+  const i = Math.max(1, STOPS.findIndex(s => s[0] >= v));
+  if (v >= STOPS.at(-1)[0]) return STOPS.at(-1)[1];
+  const [a,ca] = STOPS[i-1], [b,cb] = STOPS[i], t = (v-a)/(b-a);
+  return 'rgb(' + rgb(ca).map((c,k) => Math.round(c + (rgb(cb)[k]-c)*t)).join(',') + ')';
+}
+const tip = $('tip');
+function hover(node, html){
+  node.addEventListener('pointermove', e => {
+    tip.textContent = ''; html().forEach((line,i) => tip.append(el(i ? 'div' : 'b', {}, line)));
+    tip.style.display = 'block';
+    tip.style.left = Math.min(e.clientX+12, innerWidth-tip.offsetWidth-4)+'px';
+    tip.style.top = Math.max(4, e.clientY-tip.offsetHeight-10)+'px';
+  });
+  node.addEventListener('pointerleave', () => tip.style.display = 'none');
+}
+
+const calls = Object.fromEntries(D.mcp.calls.map(c => [c.name, c.result]));
+const all = calls.air_map, rows = all.rows;
+const byName = Object.fromEntries(rows.map(r => [r.city, r]));
+const reply = D.reply;
+
+/* ---- answer: the panel takes the colour of the air it talks about ---- */
+{
+  const box = $('answer'), v = reply.value;
+  const dark = v !== null && v >= 18;
+  box.style.background = v === null ? '#e4eaee'
+    : `linear-gradient(105deg, ${colour(v*0.45)} 0%, ${colour(v*0.8)} 45%, ${colour(v)} 100%)`;
+  if (v !== null && dark) box.style.background = `linear-gradient(105deg, ${colour(v+6)} 0%, ${colour(v)} 100%)`;
+  box.style.color = dark ? '#fff' : '#14222e';
+  box.append(el('h1', {}, reply.headline), el('p', {}, reply.detail));
+  reply.notes.forEach(n => box.append(el('div', {class:'note'}, n)));
+}
+
+/* ---- map ---- */
+const map = $('map'), shapes = {};
+map.setAttribute('viewBox', `-4 -6 ${D.geo.width+8} ${D.geo.height+12}`);
+const monthIndex = reply.month ? all.months.indexOf(reply.month) : -1;
+const valueAt = (r, i) => i < 0 ? r.pm2_5_mean : r.monthly_pm2_5[i];
+let shown = D.intent === 'city' || D.intent === 'country' ? monthIndex : -1;
+Object.entries(D.geo.provinces).forEach(([name, p]) => {
+  const path = el('path', {d:p.path});
+  path.style.animationDelay = (p.x/1400).toFixed(2)+'s';
+  if (D.cities.includes(name)) path.classList.add('on');
+  hover(path, () => {
+    const r = byName[name];
+    return shown < 0 ? [name, `PM2.5  ${fmt(r.pm2_5_mean)} µg/m³`, `PM10  ${fmt(r.pm10_mean)} µg/m³`]
+                     : [name, `PM2.5  ${fmt(r.monthly_pm2_5[shown])} µg/m³`, monthLong(all.months[shown])];
+  });
+  shapes[name] = path;
+});
+Object.entries(shapes).filter(([n]) => !D.cities.includes(n)).forEach(([,p]) => map.append(p));
+D.cities.forEach(n => map.append(shapes[n]));
+const labels = el('g'); map.append(labels);
+function paint(i){
+  shown = i;
+  rows.forEach(r => shapes[r.city].style.fill = colour(valueAt(r, i)));
+  $('mapTitle').textContent = i < 0 ? '81 il merkezinde PM2.5 ortalaması' : monthLong(all.months[i]) + ' PM2.5 ortalaması';
+  $('mapSub').textContent = (i < 0 ? D.period : 'Ay ay değişim') + ' · bir ilin üzerine gelince değeri görünür';
+  labelMap(i);
+}
+function labelMap(i){
+  labels.textContent = '';
+  const width = map.clientWidth || 700, size = Math.min(34, 12.5*(D.geo.width/width));
+  const order = [...rows].sort((a,b) => valueAt(b,i)-valueAt(a,i));
+  const wanted = D.intent === "city" || D.intent === "compare" ? [...D.cities] : [order[0].city, order.at(-1).city, 'İstanbul', 'Ankara', 'İzmir'];
+  const placed = [];
+  [...new Set(wanted)].forEach(name => {
+    const p = D.geo.provinces[name], text = `${name} ${fmt(valueAt(byName[name], i))}`;
+    const half = text.length*size*0.3;
+    const x = Math.max(half, Math.min(D.geo.width-half, p.x));
+    let y = p.y;
+    while (placed.some(q => Math.abs(q.x-x) < q.half+half && Math.abs(q.y-y) < size*1.1)) y += size*1.15;
+    placed.push({x,y,half});
+    const t = el('text', {x, y, 'text-anchor':'middle', 'font-size':size}, text);
+    t.style.strokeWidth = size*0.28 + 'px';
+    labels.append(t);
+  });
+}
+paint(shown);
+new ResizeObserver(() => labelMap(shown)).observe(map);
+$('ramp').style.background = 'linear-gradient(90deg,' + STOPS.map(s => `${s[1]} ${s[0]*100/45}%`).join(',') + ')';
+[[5,'5: DSÖ sınırı','who'],[11,'11'],[15,'15'],[20,'20'],[28,'28'],[45,'45+']].forEach(([v,t,c]) => {
+  const s = el('span', {class:c||''}, t); s.style.left = v*100/45+'%';
+  if (v === 45) s.style.transform = 'translateX(-100%)';
+  $('ticks').append(s);
+});
+let timer = null;
+$('play').onclick = () => {
+  const button = $('play'), home = D.intent === 'city' || D.intent === 'country' ? monthIndex : -1;
+  const stop = () => { clearInterval(timer); timer = null; button.textContent = '▶ Yılı oynat'; paint(home); };
+  if (timer) return stop();
+  if (all.months.length < 2) return;
+  let i = 0; paint(0); button.textContent = '■ Durdur';
+  timer = setInterval(() => ++i < all.months.length ? paint(i) : stop(), 850);
+};
+if (all.months.length < 2) $('play').style.display = 'none';
+
+/* ---- chart ---- */
+const CITY_INK = ['#2a5cab','#d0542c','#1a8f75','#8a4fb5'];
+function frame(max, height=160){
+  const W = Math.max(260, $('chart').clientWidth || 360), svg = el('svg', {viewBox:`0 0 ${W} ${height}`});
+  const top = 16, bottom = height-20, left = 26;
+  const y = v => bottom - v/max*(bottom-top);
+  const step = max > 60 ? 20 : max > 24 ? 10 : 5;
+  for (let v = 0; v <= max; v += step) {
+    svg.append(el('line', {x1:left, x2:W, y1:y(v), y2:y(v), stroke:'#e3ebef'}),
+               el('text', {x:left-5, y:y(v)+3.5, 'text-anchor':'end', 'font-size':10.5, fill:'#4d6272'}, v));
+  }
+  return {svg, W, y, left, bottom};
+}
+const whoLine = f => f.svg.append(el('line', {x1:f.left, x2:f.W, y1:f.y(5), y2:f.y(5), stroke:'#14222e', 'stroke-dasharray':'3 3'}));
+function columns(points, marked, tickOf){
+  const f = frame(Math.max(10, ...points.map(p => p.v))*1.08);
+  const slot = (f.W-f.left)/points.length, gap = points.length > 14 ? 1.5 : 4;
+  points.forEach((p,i) => {
+    const x = f.left + i*slot + gap/2, w = slot-gap, h = f.bottom-f.y(p.v), r = Math.min(4, w/2, h);
+    const bar = el('path', {class:'bar', fill:colour(p.v),
+      d:`M${x},${f.bottom}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z`});
+    bar.style.animationDelay = i*0.02+'s';
+    if (p.label === marked) { bar.setAttribute('stroke', '#14222e'); bar.setAttribute('stroke-width', 2); }
+    hover(bar, () => [p.title, `PM2.5  ${fmt(p.v)} µg/m³`]);
+    f.svg.append(bar);
+    const tick = tickOf(p, i);
+    if (tick) f.svg.append(el('text', {x:x+w/2, y:f.bottom+14, 'text-anchor':'middle', 'font-size':10.5, fill:'#4d6272'}, tick));
+    if (p.label === marked) f.svg.append(el('text', {x:Math.min(f.W-14, x+w/2), y:f.y(p.v)-5, 'text-anchor':'middle', 'font-size':11.5, 'font-weight':700, fill:'#14222e'}, fmt(p.v)));
+  });
+  whoLine(f); $('chart').append(f.svg);
+}
+function title(t, s){ $('chartTitle').textContent = t; $('chartSub').textContent = s; }
+const dashed = 'kesik çizgi: DSÖ yıllık sınırı (5)';
+
+if (D.intent === 'city') {
+  const data = calls.air_summary, daily = data.rows[0].period.length === 10;
+  title(`${data.city}: ${daily ? 'gün gün' : 'ay ay'} PM2.5`, `µg/m³ · ${dashed}`);
+  const points = data.rows.map(r => ({v:r.pm2_5_mean, label:r.period,
+    title: daily ? +r.period.slice(8) + ' ' + monthLong(r.period) : monthLong(r.period)}));
+  const top = points.reduce((a,b) => b.v > a.v ? b : a).label;
+  columns(points, reply.month || top, (p,i) => daily ? ((i%5 === 0) ? +p.label.slice(8) : '') : monthShort(p.label));
+} else if (D.intent === 'country') {
+  title('Türkiye geneli, ay ay PM2.5', `81 il merkezinin ortalaması, µg/m³ · ${dashed}`);
+  columns(reply.series.map((v,i) => ({v, label:all.months[i], title:monthLong(all.months[i])})), reply.month, p => monthShort(p.label));
+} else if (D.intent === 'compare') {
+  const cmp = calls.compare_cities.rows, months = cmp[0].months.map(m => m.period);
+  title('Karşılaştırma', `PM2.5, µg/m³ · ${dashed}`);
+  const legend = el('div'); legend.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px;font-size:12.5px';
+  cmp.forEach((c,i) => {
+    const item = el('span'), key = el('i');
+    key.style.cssText = `display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:${CITY_INK[i]}`;
+    item.append(key, `${c.city} ${fmt(c.pm2_5_mean)}`); legend.append(item);
+  });
+  $('chart').append(legend);
+  const single = months.length === 1;
+  const f = frame(Math.max(10, ...cmp.flatMap(c => c.months.map(m => m.pm2_5_mean)))*1.08);
+  const slot = (f.W-f.left)/months.length;
+  months.forEach((m,j) => {
+    const group = Math.min(slot*0.8, single ? 180 : 999), w = group/cmp.length, start = f.left + j*slot + (slot-group)/2;
+    cmp.forEach((c,i) => {
+      const v = c.months[j].pm2_5_mean;
+      const bar = el('rect', {class:'bar', x:start+i*w+0.75, y:f.y(v), width:Math.max(1,w-1.5), height:f.bottom-f.y(v), rx:2, fill:CITY_INK[i]});
+      hover(bar, () => [monthLong(m), ...cmp.map(k => `${k.city}  ${fmt(k.months[j].pm2_5_mean)} µg/m³`)]);
+      f.svg.append(bar);
+    });
+    f.svg.append(el('text', {x:f.left+j*slot+slot/2, y:f.bottom+14, 'text-anchor':'middle', 'font-size':10.5, fill:'#4d6272'}, monthShort(m)));
+  });
+  whoLine(f); $('chart').append(f.svg);
+} else {
+  const best = D.intent === 'ranking' && byName && reply.value === rows.at(-1).pm2_5_mean;
+  title(best ? 'En temiz ve en kirli 5' : 'En kirli ve en temiz 5', `il merkezi · PM2.5 ortalaması, µg/m³`);
+  let picked = [...rows.slice(0,5), null, ...rows.slice(-5)];
+  if (best) picked = [...rows.slice(-5).reverse(), null, ...rows.slice(0,5).reverse()];
+  const max = rows[0].pm2_5_mean, W = Math.max(260, $('chart').clientWidth || 360);
+  const svg = el('svg', {viewBox:`0 0 ${W} ${picked.length*19+6}`});
+  svg.style.marginTop = '8px';
+  picked.forEach((r,i) => {
+    const y = i*19+4;
+    if (!r) return svg.append(el('text', {x:96, y:y+11, 'font-size':12, fill:'#4d6272'}, '⋮'));
+    const w = r.pm2_5_mean/max*(W-140);
+    const bar = el('rect', {x:104, y, width:w, height:14, rx:4, fill:colour(r.pm2_5_mean), stroke:'#14222e', 'stroke-opacity':.18});
+    hover(bar, () => [r.city, `PM2.5  ${fmt(r.pm2_5_mean)} µg/m³`, `${rows.indexOf(r)+1}. sırada`]);
+    svg.append(el('text', {x:98, y:y+11.5, 'text-anchor':'end', 'font-size':11.5, fill:'#14222e'}, r.city), bar,
+               el('text', {x:110+w, y:y+11.5, 'font-size':11.5, fill:'#14222e'}, fmt(r.pm2_5_mean)));
+  });
+  $('chart').append(svg);
+}
+
+/* ---- MCP trace: what was called, with what, and what came back ---- */
+function step(content){
+  const li = el('li', {'data-n': $('steps').children.length+1});
+  li.style.animationDelay = $('steps').children.length*0.12+'s';
+  li.append(...content); $('steps').append(li);
+}
+$('mcpSub').textContent = 'Model Context Protocol: program veriye yalnız adı ve girdileri belli “araçlarla” ulaşır.';
+step([`Sunucuda ${D.mcp.tools.length} araç bulundu: ${D.mcp.tools.join(', ')}`]);
+D.mcp.calls.forEach(c => {
+  const code = el('code', {class:'call'});
+  code.append(el('b', {}, c.name), `(${Object.entries(c.args).map(([k,v]) => `${k}=${JSON.stringify(v)}`).join(', ')})`);
+  const res = c.result;
+  let got = `${res.rows.length} satır`;
+  if (c.name === 'air_summary') got += `, ortalama ${fmt(res.pm2_5_mean)}, ${res.hours} saatlik veri`;
+  if (c.name === 'compare_cities') got += ': ' + res.rows.map(r => `${r.city} ${fmt(r.pm2_5_mean)}`).join(', ');
+  if (c.name === 'air_map') got += `, harita için (en yüksek ${res.rows[0].city} ${fmt(res.rows[0].pm2_5_mean)})`;
+  const details = el('details');
+  const short = {...res, rows: res.rows.slice(0,2).map(r => r.months ? {...r, months:r.months.slice(0,2)} : r)};
+  details.append(el('summary', {}, `Dönen: ${got} · ${c.ms} ms`),
+                 el('pre', {}, JSON.stringify(short, null, 1) + (res.rows.length > 2 ? `\n… ${res.rows.length-2} satır daha` : '')));
+  step(['Araç çağrıldı:', code, details]);
+});
+step([`Cevap, harita ve grafik yalnız dönen bu sayılardan çizildi. (MCP ${D.mcp.protocol})`]);
+</script>
+</html>

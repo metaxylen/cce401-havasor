@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#14324a"
+backgroundColor = "#f3f6f7"
+textColor = "#14222e"
+font = "sans-serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# This computer only.
+address = "localhost"
+showEmailPrompt = false
