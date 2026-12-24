@@ -36,9 +36,15 @@ def locate(name):
     wanted = CENTRES.get(name, name)
     found = get("https://geocoding-api.open-meteo.com/v1/search",
                 name=wanted, count=20, countryCode="TR", language="tr").get("results", [])
-    centres = [r for r in found if r.get("feature_code") in ("PPLA", "PPLC", "PPLA2")]
-    best = max(centres or found, key=lambda r: r.get("population", 0))
+    best = pick(wanted, found)
     return round(best["latitude"], 4), round(best["longitude"], 4)
+
+
+def pick(wanted, found):
+    """The most populous administrative centre, preferring a result with exactly this name."""
+    named = [r for r in found if r["name"] == wanted] or found
+    centres = [r for r in named if r.get("feature_code") in ("PPLA", "PPLC", "PPLA2")]
+    return max(centres or named, key=lambda r: r.get("population", 0))
 
 
 def simplify(points, tolerance):

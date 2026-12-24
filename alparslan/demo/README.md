@@ -22,6 +22,7 @@ The first run downloads the Python packages, and the first page can take up to a
 | `ask.py` | matches the question by keywords, calls the tools through an MCP client, writes the Turkish sentence |
 | `test_ask.py` | questions that must be answered in a given way or refused: `uv run python test_ask.py` |
 | `app.py`, `screen.html`, `screen.css`, `screen.js` | the Streamlit page and the screen: map, charts, MCP path |
+| `test_data.py` | every province's data comes from a point in that province: `uv run python test_data.py` |
 | `data/` | daily sums for 81 province centres, 1 December 2025 to 30 November 2026, and the province outlines |
 | `fonts/` | Figtree, cut down to Latin and Turkish letters, with its licence |
 | `fetch_data.py` | rebuilds `data/` |
