@@ -20,6 +20,8 @@ The first run downloads the Python packages, and the first page can take up to a
 |---|---|
 | `server.py` | MCP server (stdio): `air_summary`, `compare_cities`, `air_map`, all read-only |
 | `ask.py` | matches the question by keywords, calls the tools through an MCP client, writes the Turkish sentence |
+| `names.py` | province names in any spelling (`Istanbul`, `izmir`), used by both files above |
+| `test_server.py` | the tools called as an MCP client calls them: names, dates, units: `uv run python test_server.py` |
 | `test_ask.py` | questions that must be answered in a given way or refused: `uv run python test_ask.py` |
 | `app.py`, `screen.html`, `screen.css`, `screen.js` | the Streamlit page and the screen: map, charts, MCP path |
 | `test_data.py` | every province's data comes from a point in that province: `uv run python test_data.py` |

@@ -14,7 +14,7 @@ question -> matching (Gemini later) -> MCP client -> MCP server -> data file (Du
 I built a first version in [demo/](demo/README.md): a map of the 81 province centres, a question box, and a strip showing which MCP tool was called and what came back. It matches questions by keywords, not with AI, and refuses what it does not understand.
 
 ## Tasks
-Status on 24 December 2026.
+Status on 25 December 2026.
 
 | # | Task and result | By | Status | Waits on |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Status on 24 December 2026.
 ## What I need and what I give
 Nobody else has a plan in the repo yet, so this is my assumption.
 
-Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`), dates `YYYY-MM-DD` with both ends included, 1 December 2025 to 30 November 2026, `Europe/Istanbul` time.
+Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`; my tools also accept `Istanbul` or `izmir` and answer with the Turkish name), dates `YYYY-MM-DD` with both ends included (other forms are refused), 1 December 2025 to 30 November 2026, `Europe/Istanbul` time.
 
 | Teammate | I need | I give |
 |---|---|---|
@@ -45,6 +45,7 @@ Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`), dates `YY
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2026-12-25: The tools accept a province in any spelling, refuse dates not written `YYYY-MM-DD` (some were accepted and gave a wrong mean), and return the time zone. A typo is still refused, not guessed.
 - 2026-12-24: Removed task 5, an MCP part of the team report: the course does not allow individual content in the Team Report.
 - 2026-12-24: The screen in `demo/` is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.
 - 2026-12-23: The screen comes first and MCP stays basic, because the running screen is what shows the work. Fewer tasks, all 81 province centres instead of three, a third tool `air_map`, city names with Turkish characters, a data file instead of DuckDB for now, and stdio instead of FastAPI mounting.
