@@ -34,7 +34,8 @@ The question matching is **not** AI. It works strictly: every word must be known
 Values are model estimates for the grid cell (about 11 km) at each province centre, not station readings.
 
 ## Credits
-- Air quality: [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. CAMS ENSEMBLE data: METEO FRANCE, Ineris, Aarhus University, MET Norway, FZ Jülich, IEP-NRI, KNMI, TNO, SMHI, FMI, ENEA and BSC (2022): CAMS European air quality forecasts, ENSEMBLE data. Copernicus Atmosphere Monitoring Service (CAMS) Atmosphere Data Store ([citation text](https://open-meteo.com/en/docs/air-quality-api)). The stored values are daily sums of the hourly data.
+- Air quality: [Open-Meteo.com](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([terms](https://open-meteo.com/en/licence)). CAMS ENSEMBLE data: METEO FRANCE, Ineris, Aarhus University, MET Norway, FZ Jülich, IEP-NRI, KNMI, TNO, SMHI, FMI, ENEA and BSC (2022): CAMS European air quality forecasts, ENSEMBLE data. Copernicus Atmosphere Monitoring Service (CAMS) Atmosphere Data Store ([citation text](https://open-meteo.com/en/docs/air-quality-api)). Changes made: the hourly values are stored as daily sums, and the means are calculated from them.
+- Contains modified Copernicus Atmosphere Monitoring Service information 2025–2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of it ([licence](https://ads.atmosphere.copernicus.eu/licences/licence-to-use-copernicus-products)).
 - Province outlines: [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain, simplified.
-- City coordinates: Open-Meteo geocoding, based on [GeoNames](https://www.geonames.org/), CC BY 4.0.
+- City coordinates: Open-Meteo geocoding, based on [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rounded.
 - Font: [Figtree](https://github.com/erikdkennedy/figtree), SIL Open Font License 1.1 ([fonts/OFL.txt](fonts/OFL.txt)), subset.
