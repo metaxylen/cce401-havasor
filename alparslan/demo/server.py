@@ -30,7 +30,7 @@ def province(name: str) -> str:
     """The province's name as the data has it, so 'Istanbul' and 'izmir' also work. Typos are not guessed."""
     city = CITY_BY_KEY.get(fold(name.strip()))
     if city is None:
-        raise ToolError(f"No data for {name!r}. Use one of the 81 province names, e.g. 'Ankara', 'İzmir'.")
+        raise ToolError(f"No data for {name[:40]!r}. Use one of the 81 province names, e.g. 'Ankara', 'İzmir'.")
     return city
 
 
@@ -42,7 +42,7 @@ def select(city: str, start: str, end: str) -> list[tuple[str, float, float, int
         except ValueError:
             valid = False
         if not valid:
-            raise ToolError(f"Dates must be real days written YYYY-MM-DD, not {day!r}.")
+            raise ToolError(f"Dates must be real days written YYYY-MM-DD, not {day[:40]!r}.")
     if start > end:
         raise ToolError(f"The start {start} is after the end {end}.")
     if not FIRST <= start <= end <= LAST:

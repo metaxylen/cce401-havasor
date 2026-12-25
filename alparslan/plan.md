@@ -45,6 +45,7 @@ Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`; my tools a
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2026-12-25: Provinces written as two words (`Kahraman Maraş`) work too. The question matcher no longer takes everyday words such as “burada” for a province, and refuses questions over 300 letters.
 - 2026-12-25: The tools accept a province in any spelling, refuse dates not written `YYYY-MM-DD` (some were accepted and gave a wrong mean), and return the time zone. A typo is still refused, not guessed.
 - 2026-12-24: Removed task 5, an MCP part of the team report: the course does not allow individual content in the Team Report.
 - 2026-12-24: The screen in `demo/` is my demo of MCP. The project's real screen belongs to the Streamlit teammate, who may build on this one or start fresh.

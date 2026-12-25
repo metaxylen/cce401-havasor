@@ -47,6 +47,19 @@ CASES = {
     "İzmir": "city İzmir",
     "Muş'un havası nasıl": "city Muş",
     unicodedata.normalize("NFD", "İzmir'in havası"): "city İzmir",
+    "i\u0307zmir'in havası": "city İzmir",  # what Python and JavaScript make of 'İZMİR' in lower case
+    "Muşun havası nasıl": "city Muş",
+    "Ankara`nın havası": "city Ankara",
+    "Ankara'nın hava kirliliği düzeyi": "city Ankara",
+    # Once answered about another province: Bursa, Hatay, Aydın, Karaman.
+    "burada hava nasıl": "refuse",
+    "buranın havası": "refuse",
+    "Ankara'da havaya ne oldu": "refuse",
+    "ayın havası nasıl": "refuse",
+    "Kahraman Maraş'ın havası": "city Kahramanmaraş",
+    "ŞANLI URFA hava": "city Şanlıurfa",
+    "Afyon Maraş hangisi daha kirli": "compare worst Afyonkarahisar+Kahramanmaraş",
+    "musun hava": "refuse",
     # Variations.
     "istanbul mu daha kirli izmir mi": "compare worst İstanbul+İzmir",
     "Ankra'nın havası en çok hangi ay kirliydi?": "month worst Ankara",
@@ -95,10 +108,15 @@ def wording() -> list[str]:
     checks = {
         "every province is understood with 'in' and 'of'": all(
             outcome(f"{suffix(city, case)} hava") == f"city {city}" for city in CITIES for case in ("loc", "gen")),
+        "and without the apostrophe": all(
+            outcome(f"{suffix(city, case)} hava".replace("’", "")) == f"city {city}"
+            for city in CITIES for case in ("loc", "gen")),
         "İlkbahar keeps its dot in the period": understand("İlkbaharda Ankara havası").period.startswith("İlkbahar"),
         "İlkbahar keeps its dot in the sentence": spring_and_summer()["detail"].startswith("İlkbahar"),
         # WHO publishes a guideline value, not a limit.
         "the WHO value is called a guideline": "DSÖ yıllık kılavuz değerinin 3,7 katı" in year_in_ankara()["detail"],
+        # Once took hundreds of megabytes.
+        "a very long question is refused for its length": "uzun" in reason("a" * 20000 + " hava"),
         "a health question gets the health reason": "sağlık" in reason("Ankara'da hava sağlığa zararlı mı"),
     }
     return [name for name, right in checks.items() if not right]

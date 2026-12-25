@@ -15,10 +15,12 @@ SPELLINGS = {
     "Ankara": "Ankara", "ankara": "Ankara", " Ankara ": "Ankara",
     "Istanbul": "İstanbul", "istanbul": "İstanbul", "ISTANBUL": "İstanbul", "İSTANBUL": "İstanbul",
     "Izmir": "İzmir", unicodedata.normalize("NFD", "İzmir"): "İzmir",
+    "i\u0307zmir": "İzmir",  # 'İzmir'.lower() in Python and JavaScript
+    "Kahraman Maraş": "Kahramanmaraş", "SANLI URFA": "Şanlıurfa", "gazi antep": "Gaziantep",
     "Isparta": "Isparta", "ISPARTA": "Isparta", "ısparta": "Isparta", "Igdir": "Iğdır", "IĞDIR": "Iğdır",
     "Hakkâri": "Hakkari", "Kırsehir": "Kırşehir", "Afyon": "Afyonkarahisar",
 }
-NOT_PROVINCES = ["", "Karşıyaka", "Ankra", "Londra"]
+NOT_PROVINCES = ["", "Karşıyaka", "Ankra", "Londra", "Kahraman"]
 
 # Arguments that must be refused, and words the reason must contain.
 BAD_DATES = [
@@ -55,6 +57,8 @@ async def problems() -> list[str]:
         for written in NOT_PROVINCES:
             data, error = await call("air_summary", city=written, **JANUARY)
             check("81 province names" in error, f"{written!r} was accepted")
+        data, error = await call("air_summary", city="x" * 10000, **JANUARY)
+        check(0 < len(error) < 300, "a long wrong name is repeated in full")
         for start, end, reason in BAD_DATES:
             data, error = await call("air_summary", city="Ankara", start=start, end=end)
             check(reason in error, f"{start} to {end}: {error or 'accepted'}")

@@ -20,7 +20,7 @@ The first run downloads the Python packages, and the first page can take up to a
 |---|---|
 | `server.py` | MCP server (stdio): `air_summary`, `compare_cities`, `air_map`, all read-only |
 | `ask.py` | matches the question by keywords, calls the tools through an MCP client, writes the Turkish sentence |
-| `names.py` | province names in any spelling (`Istanbul`, `izmir`), used by both files above |
+| `names.py` | province names in any spelling (`Istanbul`, `izmir`, `Kahraman Maraş`), used by both files above |
 | `test_server.py` | the tools called as an MCP client calls them: names, dates, units: `uv run python test_server.py` |
 | `test_ask.py` | questions that must be answered in a given way or refused: `uv run python test_ask.py` |
 | `app.py`, `screen.html`, `screen.css`, `screen.js` | the Streamlit page and the screen: map, charts, MCP path |
@@ -29,7 +29,7 @@ The first run downloads the Python packages, and the first page can take up to a
 | `fonts/` | Figtree, cut down to Latin and Turkish letters, with its licence |
 | `fetch_data.py` | rebuilds `data/` |
 
-The question matching is **not** AI. It works strictly: every word must be known or a province, and the words together must be one of these questions: a province's average (year, month or season), its cleanest or dirtiest month, summer against winter for one province, two to four provinces, or the cleanest or dirtiest province or month. Anything else is refused with examples. A language model is meant to take this place.
+The question matching is **not** AI. It works strictly: every word must be known or a province (one typing mistake is allowed, and the screen says how it was read), and the words together must be one of these questions: a province's average (year, month or season), its cleanest or dirtiest month, summer against winter for one province, two to four provinces, or the cleanest or dirtiest province or month. Anything else is refused with examples. A language model is meant to take this place.
 
 Values are model estimates for the grid cell (about 11 km) at each province centre, not station readings.
 

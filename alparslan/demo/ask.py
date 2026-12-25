@@ -10,16 +10,16 @@ import asyncio
 import re
 import sys
 import time
-import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
-from names import CITIES, CITY_BY_KEY, fold
+from names import CITIES, CITY_BY_KEY, fold, tidy
 
 HERE = Path(__file__).parent
 FIRST, LAST = "2025-12-01", "2026-11-30"
+LONGEST = 300  # letters in a question
 YEAR = "1 Aralık 2025 – 30 Kasım 2026"
 MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
           "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -40,7 +40,8 @@ ELSEWHERE = {"londra", "paris", "berlin", "roma", "atina", "moskova", "tokyo", "
              "inegol", "fethiye", "marmaris", "kadikoy", "besiktas", "cankaya", "avrupa", "dunya"}
 # Ordinary words that look like a province with a suffix or a typo.
 NOT_A_CITY = {"musun", "musunuz", "karsi", "konu", "konuda", "yorum", "borsa", "bursu", "siir", "mersi",
-              "kalis", "aydan", "sirop", "kilit"}
+              "kalis", "aydan", "sirop", "kilit", "kilidi", "bura", "burada", "burda", "burasi", "havaya", "ayin",
+              "denizi", "hata", "kahraman"}
 
 # Every word the matcher understands, by the role it plays.
 VOCABULARY = {
@@ -64,7 +65,7 @@ VOCABULARY = {
     "how_much": "kac",
     "filler": "cok mi mu miydi muydu midir mudur misin ne nasil nasildi acaba peki lutfen bana goster soyle bir bu "
               "yil yili yilin yilinda yilda boyunca ortalama ortalamasi degeri seviyesi miktari da de ise "
-              "olan oldu olmus vardi var ve merkezi",
+              "duzeyi olan oldu olmus vardi var ve merkezi",
 }
 ROLE = {word: role for role, words in VOCABULARY.items() for word in words.split()}
 SEASONS = {  # first month, last month, how it reads before a sentence
@@ -119,13 +120,15 @@ def match_city(stem: str, suffix: str | None) -> tuple[str | None, bool]:
     if suffix is None and stem in NOT_A_CITY:  # "Muş'un" is a province, "musun" is not
         return None, False
     if suffix is None:
-        splits = [(stem[:n], stem[n:]) for n in range(len(stem), 2, -1)]
+        splits = [(stem[:n], stem[n:]) for n in range(len(stem), max(2, len(stem) - 6), -1)]
     else:
         splits = [(stem, suffix)]
     splits = [(root, end) for root, end in splits if end in SUFFIXES]
     for root, _ in splits:
         if root in CITY_BY_KEY:
             return CITY_BY_KEY[root], False
+    if suffix is None and any(root in NOT_A_CITY for root, _ in splits):  # "burada" is not a misspelt Bursa
+        return None, False
     for root, _ in splits:  # careful guess: one typo, same first letter, longer names only
         close = {city for key, city in CITY_BY_KEY.items()
                  if len(key) >= 5 and len(root) >= 4 and key[0] == root[0] and one_typo(root, key)}
@@ -156,16 +159,20 @@ def month_range(first: int, last: int) -> tuple[str, str]:
 
 def read_words(text: str) -> tuple[set, list, list, list, set, list]:
     """Give every word a role, or refuse. Returns roles, cities, months, seasons, years, notes."""
-    text = unicodedata.normalize("NFC", text)
+    if len(text) > LONGEST:
+        raise NotUnderstood(f"Soru çok uzun; en çok {LONGEST} harf yazabilirsiniz.")
+    text = tidy(text)
     text = re.sub(r"(?i)pm\s*2[.,]5", "PM25", text)
     text = re.sub(r"(?i)pm\s*10", "PM10", text)
     folded = fold(text)
     roles, cities, months, seasons, years, notes = set(), [], [], [], set(), []
     previous = ""
-    for match in re.finditer(r"([a-z0-9]+)(?:['’]([a-z]+))?", folded):
+    for match in re.finditer(r"([a-z0-9]+)(?:['’‘`´ʼ]([a-z]+))?", folded):
         stem, suffix = match.group(1), match.group(2)
-        word = stem + (suffix or "")
         typed = text[match.start():match.end()]
+        if stem == "musun" and "ş" in typed.lower():  # "Muşun" is the province, "musun" is not
+            stem, suffix = "mus", "un"
+        word = stem + (suffix or "")
         if previous == "bu" and not stem.startswith("yil"):
             raise NotUnderstood("“Bu ay” ya da “bu kış” diyemiyorsunuz; ayın ya da mevsimin adını yazın.")
         previous = word
