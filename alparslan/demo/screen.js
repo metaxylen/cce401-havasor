@@ -251,7 +251,7 @@ function drawChart() {
   } else {
     const best = D.intent === 'ranking' && reply.value === rows.at(-1).pm2_5_mean;
     title(best ? 'En temiz ve en kirli 5' : 'En kirli ve en temiz 5',
-          `PM2.5, µg/m³` + (wholeYear ? ' · kesik çizgi: DSÖ yıllık sınırı (5)' : ` · ${D.period}`));
+          `PM2.5, µg/m³` + (wholeYear ? ' · kesik çizgi: DSÖ yıllık kılavuz değeri (5)' : ` · ${D.period}`));
     let picked = [...rows.slice(0,5), null, ...rows.slice(-5)];
     if (best) picked = [...rows.slice(-5).reverse(), null, ...rows.slice(0,5).reverse()];
     const max = rows[0].pm2_5_mean, W = width(), line = Math.max(19, Math.min(30, (room()-8)/picked.length));

@@ -1,6 +1,8 @@
 """Questions the matcher must answer in a given way or refuse.  Run: uv run python test_ask.py"""
 
-from ask import EXAMPLES, NotUnderstood, understand
+import unicodedata
+
+from ask import CITIES, EXAMPLES, NotUnderstood, answer, suffix, understand
 
 
 def outcome(text: str) -> str:
@@ -43,6 +45,8 @@ CASES = {
     # Once refused without need.
     "Ankara'nın havası kötü mü iyi mi": "city Ankara",
     "İzmir": "city İzmir",
+    "Muş'un havası nasıl": "city Muş",
+    unicodedata.normalize("NFD", "İzmir'in havası"): "city İzmir",
     # Variations.
     "istanbul mu daha kirli izmir mi": "compare worst İstanbul+İzmir",
     "Ankra'nın havası en çok hangi ay kirliydi?": "month worst Ankara",
@@ -63,9 +67,49 @@ CASES = {
     "merhaba": "refuse",
 }
 
+
+
+def spring_and_summer() -> dict:
+    """The answer for two seasons, from made-up tool results."""
+    calls = [{"name": "air_summary", "result": {"pm2_5_mean": value}} for value in (20.0, 9.0)]
+    question = understand("Ankara ilkbahar mı yaz mı daha temiz")
+    return answer(question, {"calls": calls + [{"name": "air_map", "result": {"rows": []}}]})
+
+
+def year_in_ankara() -> dict:
+    data = {"pm2_5_mean": 18.7, "pm10_mean": 25.8}
+    return answer(understand("Ankara'nın havası nasıl"), {"calls": [
+        {"name": "air_summary", "result": data}, {"name": "air_map", "result": {"rows": [{"city": "Ankara"} | data]}}]})
+
+
+def reason(text: str) -> str:
+    try:
+        understand(text)
+    except NotUnderstood as error:
+        return str(error)
+    return ""
+
+
+def wording() -> list[str]:
+    """Turkish wording that was once wrong."""
+    checks = {
+        "every province is understood with 'in' and 'of'": all(
+            outcome(f"{suffix(city, case)} hava") == f"city {city}" for city in CITIES for case in ("loc", "gen")),
+        "İlkbahar keeps its dot in the period": understand("İlkbaharda Ankara havası").period.startswith("İlkbahar"),
+        "İlkbahar keeps its dot in the sentence": spring_and_summer()["detail"].startswith("İlkbahar"),
+        # WHO publishes a guideline value, not a limit.
+        "the WHO value is called a guideline": "DSÖ yıllık kılavuz değerinin 3,7 katı" in year_in_ankara()["detail"],
+        "a health question gets the health reason": "sağlık" in reason("Ankara'da hava sağlığa zararlı mı"),
+    }
+    return [name for name, right in checks.items() if not right]
+
+
 if __name__ == "__main__":
     wrong = {text: (outcome(text), expected) for text, expected in CASES.items() if outcome(text) != expected}
     for text, (got, expected) in wrong.items():
         print(f"WRONG  {text!r}: got {got!r}, expected {expected!r}")
     print(f"{len(CASES) - len(wrong)}/{len(CASES)} as expected")
-    raise SystemExit(bool(wrong))
+    misworded = wording()
+    for name in misworded:
+        print(f"WRONG  {name}")
+    raise SystemExit(bool(wrong or misworded))

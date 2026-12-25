@@ -7,17 +7,18 @@ question types. Anything else is refused.
 """
 
 import asyncio
-import json
 import re
 import sys
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
+from names import CITIES, CITY_BY_KEY, fold
+
 HERE = Path(__file__).parent
-CITIES = list(json.loads((HERE / "data/turkey.json").read_text(encoding="utf-8"))["provinces"])
 FIRST, LAST = "2025-12-01", "2026-11-30"
 YEAR = "1 Aralık 2025 – 30 Kasım 2026"
 MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -31,16 +32,6 @@ EXAMPLES = [
 ]
 CAN_ASK = "Bir ilin havasını, en kirli ya da en temiz ayını, yazla kışını, iki ili ya da en kirli ili sorabilirsiniz."
 
-
-def fold(text: str) -> str:
-    """Lower-case the Turkish way, then drop Turkish marks so 'İzmir' and 'izmir' match."""
-    text = text.replace("I", "ı").replace("İ", "i").lower()
-    return text.translate(str.maketrans("çğıöşüâî", "cgiosuai"))
-
-
-CITY_BY_KEY = {fold(city): city for city in CITIES} | {
-    "maras": "Kahramanmaraş", "urfa": "Şanlıurfa", "antep": "Gaziantep", "afyon": "Afyonkarahisar",
-    "izmit": "Kocaeli", "antakya": "Hatay", "adapazari": "Sakarya", "icel": "Mersin"}
 SUFFIXES = {"", "a", "e", "i", "u", "da", "de", "ta", "te", "ya", "ye", "yi", "yu", "in", "un", "nin", "nun",
             "daki", "deki", "taki", "teki", "dan", "den", "tan", "ten", "la", "le", "yla", "yle", "li", "lu",
             "nda", "nde", "ndaki", "ndeki", "ndan", "nden"}
@@ -89,7 +80,7 @@ REASONS = {  # a friendlier reason when an unknown word starts like one of these
         "yarin bugun simdi dun haftaya gelecek olacak tahmin",
     "Hava durumunu değil, yalnız hava kirliliğini (PM2.5 ve PM10) biliyorum.":
         "yagmur yagis yagacak sicak soguk derece ruzgar nem",
-    "Neden ve sağlık sorularını cevaplayamıyorum.": "neden niye nicin saglik astim maske kosu zarar",
+    "Neden ve sağlık sorularını cevaplayamıyorum.": "neden niye nicin saglik saglig astim maske kosu zarar",
 }
 
 
@@ -125,7 +116,7 @@ def one_typo(word: str, key: str) -> bool:
 
 def match_city(stem: str, suffix: str | None) -> tuple[str | None, bool]:
     """Return (city, was_a_guess). `suffix` is what followed an apostrophe, or None."""
-    if stem + (suffix or "") in NOT_A_CITY:
+    if suffix is None and stem in NOT_A_CITY:  # "Muş'un" is a province, "musun" is not
         return None, False
     if suffix is None:
         splits = [(stem[:n], stem[n:]) for n in range(len(stem), 2, -1)]
@@ -151,6 +142,11 @@ def find_month(stem: str) -> int | None:
     return None
 
 
+def capital(word: str) -> str:
+    """First letter upper-case, the Turkish way: 'ilkbahar' becomes 'İlkbahar'."""
+    return ("İ" if word[0] == "i" else word[0].upper()) + word[1:]
+
+
 def month_range(first: int, last: int) -> tuple[str, str]:
     """Each month occurs once in the data: December is 2025, the others are 2026."""
     days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -160,6 +156,7 @@ def month_range(first: int, last: int) -> tuple[str, str]:
 
 def read_words(text: str) -> tuple[set, list, list, list, set, list]:
     """Give every word a role, or refuse. Returns roles, cities, months, seasons, years, notes."""
+    text = unicodedata.normalize("NFC", text)
     text = re.sub(r"(?i)pm\s*2[.,]5", "PM25", text)
     text = re.sub(r"(?i)pm\s*10", "PM10", text)
     folded = fold(text)
@@ -238,7 +235,7 @@ def understand(text: str) -> Question:
     elif len(seasons) == 1:
         first, last, question.when = SEASONS[seasons[0]]
         question.start, question.end = month_range(first, last)
-        question.period = f"{seasons[0].capitalize()} ({MONTHS[first - 1]} – {MONTHS[last - 1]})"
+        question.period = f"{capital(seasons[0])} ({MONTHS[first - 1]} – {MONTHS[last - 1]})"
     elif years == {2025}:
         question.start, question.end = month_range(12, 12)
         question.period, question.when, question.single_month = "Aralık 2025", "Aralık ayında", True
@@ -381,7 +378,7 @@ def answer(question: Question | None, result: dict) -> dict:
         if question.pm10:
             return say(head, data["pm10_mean"], f"{city}, {question.period}",
                        f"PM2.5 ortalaması {number(data['pm2_5_mean'])}.", pollutant="PM10")
-        who = (f"DSÖ yıllık sınırının {number(data['pm2_5_mean'] / 5)} katı. " if question.period == YEAR else "")
+        who = (f"DSÖ yıllık kılavuz değerinin {number(data['pm2_5_mean'] / 5)} katı. " if question.period == YEAR else "")
         return say(head, data["pm2_5_mean"], f"{city}, {question.period}",
                    f"{who}Kirlilikte 81 il içinde {position}. sırada.")
 
@@ -394,7 +391,7 @@ def answer(question: Question | None, result: dict) -> dict:
         headline = f"{suffix(city, 'loc')} hava {adverb} daha {word}"
         if abs(value - other) < 0.3:
             headline = f"{suffix(city, 'loc')} iki mevsim neredeyse aynı"
-        return say(headline, value, f"{city}, {first}", f"{second.capitalize()} ortalaması {number(other)}.")
+        return say(headline, value, f"{city}, {first}", f"{capital(second)} ortalaması {number(other)}.")
 
     if question.intent == "compare":
         rows = sorted(calls[0]["result"]["rows"], key=lambda r: r["pm2_5_mean"], reverse=not best)
