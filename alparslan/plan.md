@@ -8,13 +8,13 @@ MCP stays basic: a few read-only tools that really answer, and a demo screen tha
 ![HavaSor demo screen](demo/screenshot.png)
 
 ```
-question -> matching (Gemini later) -> MCP client -> MCP server -> data file (DuckDB later)
+question -> matching (Gemini later) -> MCP client -> MCP server -> data file or DuckDB
 ```
 
 I built a first version in [demo/](demo/README.md): a map of the 81 province centres, a question box, and a strip showing which MCP tool was called and what came back. It matches questions by keywords, not with AI, and refuses what it does not understand.
 
 ## Tasks
-Status on 25 December 2026.
+Status on 27 December 2026.
 
 | # | Task and result | By | Status | Waits on |
 |---|---|---|---|---|
@@ -22,29 +22,33 @@ Status on 25 December 2026.
 | 9-10 | `air_summary` and `compare_cities` answer from real data, plus `air_map` for the map | 29 Dec | `done`: [server.py](demo/server.py), from a stored file, not the team table yet | none |
 | 14 | My MCP demo screen in Streamlit | 3 Jan | `done`: [demo/](demo/README.md), improved after a review | none |
 | 6 | Show the screen and agree on cities, dates and example questions | 27 Dec | `todo` | the team |
-| 12 | Gemini picks the tool from a Turkish question, instead of my keyword matching | 31 Dec | `todo` | LangGraph and Gemini |
-| 7 | Read the team's DuckDB table behind the same three tools | 2 Jan | `todo` | DuckDB, Node-RED |
+| 15 | Write down how the parts pass data to each other, for the team to agree on | 28 Dec | `done` as a proposal: [data-contract.md](data-contract.md) | the team, to agree |
+| 12 | Gemini picks the tool from a Turkish question, instead of my keyword matching | 31 Dec | `in progress`: [adapter.py](demo/adapter.py) turns the notebook's three fields into a tool call, [tested](demo/test_adapter.py) with made-up output, not with real Gemini | LangGraph and Gemini |
+| 7 | Read the team's DuckDB table behind the same three tools | 2 Jan | `in progress`: [source.py](demo/source.py) reads an assumed `air` table, [tested](demo/test_duckdb.py); the team's table does not exist yet | DuckDB, Node-RED |
 | 8 | Move my packages into the shared project | 2 Jan | `todo` | uv |
 | 13 | Check 10 example answers by hand | 2 Jan | `todo`: the matcher has [tests](demo/test_ask.py); two numbers checked against a fresh download | task 12 |
 | 11 | Mount the tools inside FastAPI at `/mcp` | | `dropped` for the first version: starting the server over stdio is enough. It comes back if another program needs the tools | |
 
 ## What I need and what I give
-Nobody else has a plan in the repo yet, so this is my assumption.
+The details are in [data-contract.md](data-contract.md). They are my assumptions until the team agrees.
 
-Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`; my tools also accept `Istanbul` or `izmir` and answer with the Turkish name), dates `YYYY-MM-DD` with both ends included (other forms are refused), 1 December 2025 to 30 November 2026, `Europe/Istanbul` time.
+Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`; my tools also accept `Istanbul` or `izmir` and answer with the Turkish name), dates `YYYY-MM-DD` with both ends included (other forms are refused), `Europe/Istanbul` time. The stored file covers 1 December 2025 to 30 November 2026.
 
 | Teammate | I need | I give |
 |---|---|---|
-| LangGraph and Gemini | the model to call my tools | `air_summary(city, start, end, group_by)`, `compare_cities(cities, start, end)`, `air_map(start, end)` |
-| DuckDB and Node-RED | an hourly table `air`: `city`, `time`, `pm2_5`, `pm10` | the queries the tools run |
+| LangGraph and Gemini | `city` (one name or a list), `time`, `intent`, and the question itself | the adapter, and `air_summary`, `compare_cities`, `air_map` |
+| DuckDB and Node-RED | an hourly table `air`: `city`, `time`, `pm2_5`, `pm10`, one row per city per hour | read-only queries on it |
+| FastAPI | to agree that we both open the database read-only | the same means her plan's `/air/summary` needs |
 | Streamlit | the project's real screen is their part | my demo, to build on or ignore |
-| uv | one shared project | `mcp==2.4.1`, `streamlit==1.69.0` |
+| uv | one shared project | `mcp==2.4.1`, `streamlit==1.69.0`, `duckdb==2.0.1` |
 
 ## Open questions for the team
 - Do we accept model estimates, or do we also need station data?
+- The five decisions at the end of [data-contract.md](data-contract.md#8-the-team-decides).
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2026-12-27: Added the data contract (task 15), an adapter from the Gemini notebook's output to my tools, and reading from a DuckDB file. Tool results now say `hours_expected`, and a period without any data is an error instead of an empty result.
 - 2026-12-25: Provinces written as two words (`Kahraman Maraş`) work too. The question matcher no longer takes everyday words such as “burada” for a province, and refuses questions over 300 letters.
 - 2026-12-25: The tools accept a province in any spelling, refuse dates not written `YYYY-MM-DD` (some were accepted and gave a wrong mean), and return the time zone. A typo is still refused, not guessed.
 - 2026-12-24: Removed task 5, an MCP part of the team report: the course does not allow individual content in the Team Report.

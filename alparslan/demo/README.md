@@ -20,6 +20,9 @@ The first run downloads the Python packages, and the first page can take up to a
 |---|---|
 | `server.py` | MCP server (stdio): `air_summary`, `compare_cities`, `air_map`, all read-only |
 | `ask.py` | matches the question by keywords, calls the tools through an MCP client, writes the Turkish sentence |
+| `source.py` | the numbers: the stored file, or a DuckDB file if `HAVASOR_DB` is set for the server |
+| `adapter.py` | turns the Gemini notebook's `city`, `time`, `intent` into one tool call, a question back or a refusal ([contract](../data-contract.md)) |
+| `test_duckdb.py`, `test_adapter.py` | the two files above: `uv run python test_duckdb.py`, `uv run python test_adapter.py` |
 | `names.py` | province names in any spelling (`Istanbul`, `izmir`, `Kahraman Maraş`), used by both files above |
 | `test_server.py` | the tools called as an MCP client calls them: names, dates, units: `uv run python test_server.py` |
 | `test_ask.py` | questions that must be answered in a given way or refused: `uv run python test_ask.py` |
