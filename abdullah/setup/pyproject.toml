@@ -1,0 +1,24 @@
+[project]
+name = "havasor"
+version = "0.1.0"
+description = "One shared Python setup for the HavaSor team"
+requires-python = "==3.12.*"   # the same Python for everyone
+
+# Core: what the first working version needs.
+dependencies = [
+    "google-genai==3.12.0",   # Gemini (Zehra)
+    "requests>=2.32",         # used by the screen (Kudret)
+    "streamlit==1.69.0",      # screen (Kudret)
+]
+
+# Add-ons: installed only when asked for, so they never block the core.
+[dependency-groups]
+mcp = ["mcp==2.4.1"]                              # Alparslan
+fastapi = ["fastapi==0.168.4", "uvicorn>=0.58"]   # Tuğba
+duckdb = ["duckdb==2.0.1"]                        # İbrahim
+langgraph = ["langgraph>=1.3.6"]                  # Azra
+chromadb = ["chromadb>=1.5.9"]                    # Vural
+
+[tool.uv]
+# This is a list of packages for the team, not a package of its own.
+package = false
