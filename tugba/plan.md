@@ -35,11 +35,11 @@ Status on 27 December 2026.
 |---|---|---|---|---|
 | 1 | Fit file and this plan | 25 Dec | `done`: [fit file](research/fastapi-fit.md) | none |
 | 2 | Agree on the answer format of `/ask` with the team | 27 Dec | `in progress`: Kudret's fields are in the table above, LangGraph has not confirmed yet | LangGraph |
-| 3 | `GET /health` and `GET /air/summary` from the stored data | 29 Dec | `todo` | none |
-| 4 | `POST /ask` with a fixed example in the format above, marked `example: true`, so Kudret can connect his screen | 29 Dec | `todo` | task 2 |
+| 3 | `GET /health` and `GET /air/summary` from the stored data | 29 Dec | `done`: [demo/](demo/README.md), with [tests](demo/test_main.py) | none |
+| 4 | `POST /ask` with a fixed example in the format above, marked `example: true`, so Kudret can connect his screen | 29 Dec | `done`: [demo/](demo/README.md), tried with his chat page. The fields can still change with task 2 | none |
 | 5 | Connect `/ask` to the assistant | 1 Jan | `todo` | LangGraph and Gemini |
 | 6 | Read the team's DuckDB file instead of the stored demo data | 2 Jan | `todo` | DuckDB |
-| 7 | Tests for good and bad requests; packages in the shared project | 2 Jan | `todo` | uv |
+| 7 | Tests for good and bad requests; packages in the shared project | 2 Jan | `in progress`: the first version has [tests](demo/test_main.py), the packages are not shared yet | uv |
 
 ## What I need and what I give
 The Streamlit line follows [Kudret's plan](../kudret/plan.md). The lines about LangGraph, Gemini, DuckDB and uv are my assumptions. City names, dates (`YYYY-MM-DD`, both ends included) and the time zone follow [Alparslan's plan](../alparslan/plan.md).
@@ -56,5 +56,6 @@ The Streamlit line follows [Kudret's plan](../kudret/plan.md). The lines about L
 - Does Node-RED prepare the data file before the demo, or send data while the app runs?
 
 ## Changes
+- 2026-12-27: The first version runs: [demo/](demo/README.md). `/ask` gives Kudret's five example answers and refuses every other question until the assistant is connected.
 - 2026-12-27: `/ask` returns the fields Kudret's screen needs: rows as `label`, `series`, `value`, plus `chart`, `unit`, `kind`, `start`, `end`, `status` and `example`. The assistant has to fill more fields than in the first version.
 - 2026-12-25: First version.
