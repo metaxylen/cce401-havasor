@@ -18,6 +18,8 @@ The same three fields as in [Zehra's notebook](../zehra/HavaSor_Test.ipynb). The
 
 Whoever calls the adapter also passes the **question itself**, so a word Gemini dropped ("yarın") is still seen.
 
+The [Phase 4 design](../design/design.md#the-gemini-form) adds two fields, `question` and `pollutant`. The code does not have them yet.
+
 ## 2. What the adapter answers
 [`plan_call(fields, question)`](demo/adapter.py) returns one of three things:
 - `{"action": "call", "tool": ..., "arguments": {...}, "notes": [...]}`: run the tool, and show the notes with the answer.

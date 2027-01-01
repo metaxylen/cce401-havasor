@@ -48,6 +48,7 @@ Names: cities as written in Turkish (`Ankara`, `İstanbul`, `İzmir`; my tools a
 - Do we need the tools from another app (Claude, an editor) in the demo? That is where MCP helps most.
 
 ## Changes
+- 2027-01-01: Phase 4 asks for a design, not a working application. The [team design](../design/design.md) uses this code as evidence and adds two form fields, `question` and `pollutant`, which are not built.
 - 2027-01-01: One function for the backend, [assistant.py](demo/assistant.py). It also answers "which province is the most polluted?", which the adapter refused before. Gemini only reads the question; numbers come from the tools and sentences from fixed patterns. Without a key, or if Gemini fails, the fixed words answer.
 - 2027-01-01: Means are returned with five digits. With three, a screen that rounds again showed seven monthly values 0.1 too low or too high.
 - 2026-12-27: Added the data contract (task 15), an adapter from the Gemini notebook's output to my tools, and reading from a DuckDB file. Tool results now say `hours_expected`, and a period without any data is an error instead of an empty result.
