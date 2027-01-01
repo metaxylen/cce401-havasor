@@ -1,0 +1,307 @@
+{
+ "İstanbul mu daha kirli, İzmir mi?": {
+  "status": "ok",
+  "example": true,
+  "answer": "**İstanbul** daha kirli. Bir yıllık PM2.5 ortalaması İstanbul için 21,3, İzmir için 16,7 µg/m³.",
+  "chart": "line",
+  "data": [
+   {
+    "label": "2025-12",
+    "series": "İstanbul",
+    "value": 42.7
+   },
+   {
+    "label": "2026-01",
+    "series": "İstanbul",
+    "value": 31.5
+   },
+   {
+    "label": "2026-02",
+    "series": "İstanbul",
+    "value": 29.3
+   },
+   {
+    "label": "2026-03",
+    "series": "İstanbul",
+    "value": 28.6
+   },
+   {
+    "label": "2026-04",
+    "series": "İstanbul",
+    "value": 21.7
+   },
+   {
+    "label": "2026-05",
+    "series": "İstanbul",
+    "value": 18.2
+   },
+   {
+    "label": "2026-06",
+    "series": "İstanbul",
+    "value": 12.5
+   },
+   {
+    "label": "2026-07",
+    "series": "İstanbul",
+    "value": 10.1
+   },
+   {
+    "label": "2026-08",
+    "series": "İstanbul",
+    "value": 10.6
+   },
+   {
+    "label": "2026-09",
+    "series": "İstanbul",
+    "value": 9.1
+   },
+   {
+    "label": "2026-10",
+    "series": "İstanbul",
+    "value": 18.5
+   },
+   {
+    "label": "2026-11",
+    "series": "İstanbul",
+    "value": 22.8
+   },
+   {
+    "label": "2025-12",
+    "series": "İzmir",
+    "value": 29.1
+   },
+   {
+    "label": "2026-01",
+    "series": "İzmir",
+    "value": 19.8
+   },
+   {
+    "label": "2026-02",
+    "series": "İzmir",
+    "value": 19.3
+   },
+   {
+    "label": "2026-03",
+    "series": "İzmir",
+    "value": 22.9
+   },
+   {
+    "label": "2026-04",
+    "series": "İzmir",
+    "value": 18.2
+   },
+   {
+    "label": "2026-05",
+    "series": "İzmir",
+    "value": 13.5
+   },
+   {
+    "label": "2026-06",
+    "series": "İzmir",
+    "value": 11.8
+   },
+   {
+    "label": "2026-07",
+    "series": "İzmir",
+    "value": 10.1
+   },
+   {
+    "label": "2026-08",
+    "series": "İzmir",
+    "value": 12.5
+   },
+   {
+    "label": "2026-09",
+    "series": "İzmir",
+    "value": 11.0
+   },
+   {
+    "label": "2026-10",
+    "series": "İzmir",
+    "value": 15.9
+   },
+   {
+    "label": "2026-11",
+    "series": "İzmir",
+    "value": 15.5
+   }
+  ],
+  "unit": "µg/m³",
+  "kind": "model estimate",
+  "start": "2025-12-01",
+  "end": "2026-11-30",
+  "sources": [
+   {
+    "title": "Open-Meteo, CAMS Avrupa modeli",
+    "url": "https://open-meteo.com/en/docs/air-quality-api"
+   }
+  ]
+ },
+ "Ankara'nın havası en çok hangi ay kirliydi?": {
+  "status": "ok",
+  "example": true,
+  "answer": "En kirli ay **Aralık 2025**: PM2.5 ortalaması 40,5 µg/m³. En temiz ay Temmuz 2026: 8,3 µg/m³.",
+  "chart": "line",
+  "data": [
+   {
+    "label": "2025-12",
+    "series": "Ankara",
+    "value": 40.5
+   },
+   {
+    "label": "2026-01",
+    "series": "Ankara",
+    "value": 29.1
+   },
+   {
+    "label": "2026-02",
+    "series": "Ankara",
+    "value": 21.3
+   },
+   {
+    "label": "2026-03",
+    "series": "Ankara",
+    "value": 25.2
+   },
+   {
+    "label": "2026-04",
+    "series": "Ankara",
+    "value": 19.9
+   },
+   {
+    "label": "2026-05",
+    "series": "Ankara",
+    "value": 14.0
+   },
+   {
+    "label": "2026-06",
+    "series": "Ankara",
+    "value": 8.6
+   },
+   {
+    "label": "2026-07",
+    "series": "Ankara",
+    "value": 8.3
+   },
+   {
+    "label": "2026-08",
+    "series": "Ankara",
+    "value": 10.3
+   },
+   {
+    "label": "2026-09",
+    "series": "Ankara",
+    "value": 9.2
+   },
+   {
+    "label": "2026-10",
+    "series": "Ankara",
+    "value": 16.7
+   },
+   {
+    "label": "2026-11",
+    "series": "Ankara",
+    "value": 21.3
+   }
+  ],
+  "unit": "µg/m³",
+  "kind": "model estimate",
+  "start": "2025-12-01",
+  "end": "2026-11-30",
+  "sources": [
+   {
+    "title": "Open-Meteo, CAMS Avrupa modeli",
+    "url": "https://open-meteo.com/en/docs/air-quality-api"
+   }
+  ]
+ },
+ "Türkiye'nin en kirli 10 ili hangisi?": {
+  "status": "ok",
+  "example": true,
+  "answer": "Bir yıllık PM2.5 ortalaması en yüksek il merkezi **Karabük** (22,1 µg/m³). Ardından İstanbul ve Kırıkkale geliyor.",
+  "chart": "bar",
+  "data": [
+   {
+    "label": "Karabük",
+    "series": "PM2.5",
+    "value": 22.1
+   },
+   {
+    "label": "İstanbul",
+    "series": "PM2.5",
+    "value": 21.3
+   },
+   {
+    "label": "Kırıkkale",
+    "series": "PM2.5",
+    "value": 20.9
+   },
+   {
+    "label": "Ankara",
+    "series": "PM2.5",
+    "value": 18.7
+   },
+   {
+    "label": "Sakarya",
+    "series": "PM2.5",
+    "value": 17.8
+   },
+   {
+    "label": "Kocaeli",
+    "series": "PM2.5",
+    "value": 16.8
+   },
+   {
+    "label": "İzmir",
+    "series": "PM2.5",
+    "value": 16.7
+   },
+   {
+    "label": "Düzce",
+    "series": "PM2.5",
+    "value": 16.2
+   },
+   {
+    "label": "Batman",
+    "series": "PM2.5",
+    "value": 16.1
+   },
+   {
+    "label": "Adana",
+    "series": "PM2.5",
+    "value": 16.1
+   }
+  ],
+  "unit": "µg/m³",
+  "kind": "model estimate",
+  "start": "2025-12-01",
+  "end": "2026-11-30",
+  "sources": [
+   {
+    "title": "Open-Meteo, CAMS Avrupa modeli",
+    "url": "https://open-meteo.com/en/docs/air-quality-api"
+   }
+  ]
+ },
+ "PM2.5 nedir?": {
+  "status": "ok",
+  "example": true,
+  "answer": "PM2.5, çapı 2,5 mikrometre ya da daha küçük olan havadaki parçacıklardır. Akciğerin derinlerine, hatta kana geçebilir. DSÖ'nün uzun süreli maruz kalma için kılavuz değeri 5 µg/m³'tür.",
+  "chart": "none",
+  "data": [],
+  "sources": [
+   {
+    "title": "Dünya Sağlık Örgütü (DSÖ): hava kalitesi kılavuzu, soru ve cevaplar",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/who-global-air-quality-guidelines"
+   }
+  ]
+ },
+ "Yarın İstanbul'da hava nasıl olacak?": {
+  "status": "refused",
+  "example": true,
+  "answer": "Bunu cevaplayamıyorum: elimde tahmin yok, yalnız Aralık 2025 – Kasım 2026 verisi var.",
+  "chart": "none",
+  "data": [],
+  "sources": []
+ }
+}

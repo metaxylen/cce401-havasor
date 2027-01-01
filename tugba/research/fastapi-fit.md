@@ -36,11 +36,11 @@ So it is worth it here for three reasons: one place for checks, a screen that ca
 | Login | none, run on localhost only | a course demo; needed before going online |
 
 ## What it needs and gives
-- **Needs:** one function from the assistant that takes a question and returns an answer; the `air` table in DuckDB; packages in the shared uv project.
-- **Gives:** the endpoints listed in [plan.md](../plan.md), and a test page at `/docs` that FastAPI makes by itself.
+- **Needs:** one function from the assistant that takes a question and returns the answer fields listed in [plan.md](../plan.md); the `air` table in DuckDB; packages in the shared uv project.
+- **Gives:** the endpoints in the same plan, with the `/ask` fields Kudret's screen needs, and a test page at `/docs` that FastAPI makes by itself.
 
 ## Smallest version for 3 January 2027
-Three endpoints on localhost: `GET /health`, `GET /air/summary` and `POST /ask`. Until the assistant is ready, `/ask` returns a fixed example marked as an example, so the screen can be built.
+Three endpoints on localhost: `GET /health`, `GET /air/summary` and `POST /ask`. Until the assistant is ready, `/ask` returns a fixed example marked with `example: true`, so the screen can be built.
 
 ## Risks
 
@@ -49,7 +49,7 @@ Three endpoints on localhost: `GET /health`, `GET /air/summary` and `POST /ask`.
 | The assistant is slow or Gemini is down | a time limit and a clear Turkish error message |
 | Very long or empty questions | refuse over 300 characters, the limit Alparslan's matcher uses |
 | The API key gets into the public repo | keep it in an `.env` file that git ignores |
-| An estimate is read as a measurement | every answer carries unit, source and "model estimate" |
+| An estimate is read as a measurement | every answer with numbers carries `unit`, `sources` and `kind` ("model estimate") |
 
 ## Still open
 - Does Node-RED only prepare the data file, or should it send data while the app runs? The second needs an extra endpoint and rules out the read-only file.
