@@ -206,6 +206,20 @@ def read_words(text: str) -> tuple[set, list, list, list, set, list]:
     return roles, cities, months, seasons, years, notes
 
 
+def which_end(roles: set) -> str | None:
+    """Which end of the scale is asked for: "best" (clean), "worst" (dirty) or None."""
+    has = roles.__contains__
+    if has("clean") or has("dirty"):
+        wants = "best" if has("clean") else "worst"
+    elif has("quality") and (has("high") or has("low")):
+        wants = "best" if has("high") else "worst"
+    else:
+        wants = "worst" if has("pollution") or has("pm") else None
+    if (has("less") or has("low")) and not (has("quality") and has("low") and not has("clean") and not has("dirty")):
+        wants = {"worst": "best", "best": "worst", None: None}[wants]
+    return wants
+
+
 def understand(text: str) -> Question:
     roles, cities, months, seasons, years, notes = read_words(text.strip())
     refuse = NotUnderstood("Bu soru türünü henüz cevaplayamıyorum.")
@@ -217,15 +231,7 @@ def understand(text: str) -> Question:
     if not air and not (cities and not roles - {"filler"} and not months and not seasons):
         raise NotUnderstood("Soruda hava kirliliğiyle ilgili bir ifade bulamadım.")
 
-    # Which end of the scale is asked for.
-    if has("clean") or has("dirty"):
-        wants = "best" if has("clean") else "worst"
-    elif has("quality") and (has("high") or has("low")):
-        wants = "best" if has("high") else "worst"
-    else:
-        wants = "worst" if has("pollution") or has("pm") else None
-    if (has("less") or has("low")) and not (has("quality") and has("low") and not has("clean") and not has("dirty")):
-        wants = {"worst": "best", "best": "worst", None: None}[wants]
+    wants = which_end(roles)
     both = has("clean") and has("dirty")
 
     question = Question("city", cities, notes=notes, wants=wants or "worst", pm10="PM10" in text.upper().replace(" ", ""))
@@ -409,7 +415,7 @@ def answer(question: Question | None, result: dict) -> dict:
         elif len(rows) == 2:
             headline = f"{when}{first['city']}, {suffix(second['city'], 'abl')} daha {word}"
         else:
-            headline = f"{when}en {word} hava {suffix(first['city'], 'loc')}"
+            headline = f"{when}bu {'üç' if len(rows) == 3 else 'dört'} il içinde en {word} hava {suffix(first['city'], 'loc')}"
         detail = ", ".join(f"{suffix(r['city'], 'gen')} ortalaması {number(r['pm2_5_mean'])}" for r in rows[1:]) + "."
         return say(headline[0].upper() + headline[1:], first["pm2_5_mean"], first["city"], detail)
 

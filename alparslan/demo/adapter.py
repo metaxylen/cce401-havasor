@@ -16,7 +16,7 @@ import json
 import re
 from datetime import date
 
-from ask import FIRST, LAST, SEASON_WORDS, SEASONS, find_month, match_city
+from ask import FIRST, LAST, ROLE, SEASON_WORDS, SEASONS, find_month, match_city
 from names import CITY_BY_KEY, fold, tidy
 
 INTENTS = ("weather", "air_quality", "both", "unknown")
@@ -44,13 +44,29 @@ def check_words(words: list[str]) -> None:
             raise Stop("refuse", "Sağlık sorularını cevaplayamıyorum; ben doktor değilim.")
         if word.startswith(("yarin", "bugun", "gelecek")) or word == "simdi":
             raise Stop("refuse", "Bugün, şimdi ya da gelecek için veri yok; elimde yalnız geçmiş veriler var.")
+        if word in ("neden", "niye", "nicin", "gun", "gunu", "gunler") or word.startswith(("ilce", "mahalle", "saat", "sinir")):
+            raise Stop("refuse", "Bu soru türünü henüz cevaplayamıyorum; illerin aylık ve yıllık ortalamalarını biliyorum.")
+        if word.startswith("degil"):  # "Hangisi kirli değil?" would be answered the wrong way round
+            raise Stop("ask", AGAIN)
         after = words[number + 1] if number + 1 < len(words) else ""
         if word in ("dun", "gecen", "son") or (word == "bu" and after.startswith(("ay", "yil", "hafta", "kis", "yaz"))):
             raise Stop("ask", WHICH_TIME)
 
 
+def about_all(words: list[str]) -> bool:
+    """"En kirli il hangisi?" or "Hangi ay en kirliydi?": a question about every province at once.
+
+    Every word must be known: "Karadeniz'de en kirli il" or "Avrupa'nın en kirli şehri" is another question.
+    """
+    roles = {ROLE.get(word) for word in words}
+    known = all(word in ROLE or word in FILLER or word.startswith("turkiye") or word.isdigit() or names_a_period([word])
+                for word in words)
+    return (known and "superlative" in roles and bool(roles & {"dirty", "clean", "pollution"})
+            and bool(roles & {"place", "which_one", "time"}))
+
+
 def read_cities(value, question: str) -> list[str]:
-    """The model may give one name, a list, or 'İstanbul ve İzmir' in one string."""
+    """The model may give one name, a list, or 'İstanbul ve İzmir' in one string. Empty means every province."""
     if value is None:
         value = []
     if isinstance(value, str):
@@ -60,7 +76,7 @@ def read_cities(value, question: str) -> list[str]:
     cities = []
     for name in value:
         name = re.split(r"['’]", name)[0].strip()
-        if not name:
+        if not name or fold(name) == "turkiye":
             continue
         city = CITY_BY_KEY.get(fold(name))
         if city is None:
@@ -77,7 +93,7 @@ def read_cities(value, question: str) -> list[str]:
     missed = [city for city in dict.fromkeys(named) if city not in cities]
     if missed:
         raise Stop("ask", f"Hangi illeri soruyorsunuz? Soruda {', '.join(dict.fromkeys(named))} gördüm.")
-    if not cities:
+    if not cities and not about_all(words_of(question)):
         raise Stop("ask", "Hangi il için soruyorsunuz?")
     if len(cities) > 4:
         raise Stop("ask", "En çok dört ili karşılaştırabiliyorum. Hangileri olsun?")
@@ -194,7 +210,9 @@ def plan_call(understood, question: str = "", first: str = FIRST, last: str = LA
         if time in (None, "") and names_a_period(words_of(question)):
             raise Stop("ask", WHICH_TIME)  # the question has a time word that the model left out
         start, end, one_month = read_time(time, first, last, notes)
-        if len(cities) == 1:
+        if not cities:
+            tool, arguments = "air_map", {"start": start, "end": end}
+        elif len(cities) == 1:
             tool = "air_summary"
             arguments = {"city": cities[0], "start": start, "end": end, "group_by": "day" if one_month else "month"}
         else:

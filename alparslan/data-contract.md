@@ -33,7 +33,7 @@ Dates are `YYYY-MM-DD`, both ends included. City names are the Turkish province 
 |---|---|---|
 | `air_summary` | `city`, `start`, `end`, `group_by` (`"day"` or `"month"`) | one city |
 | `compare_cities` | `cities` (2 to 4), `start`, `end` | several cities |
-| `air_map` | `start`, `end` | all provinces (the map; the adapter does not call it) |
+| `air_map` | `start`, `end` | all provinces: the map, and "which province or month is the most polluted?" |
 
 ## 4. What a tool returns
 - Always: `start`, `end`, `hours_expected`, `rows`, `unit` (`µg/m³`), `source`, `kind` (`model estimate`), `time_zone`.
@@ -46,7 +46,7 @@ Dates are `YYYY-MM-DD`, both ends included. City names are the Turkish province 
 | Case | Who says it | Result |
 |---|---|---|
 | Health question; today, now or the future | adapter | `refuse` |
-| Weather only; not about air; not a province | adapter | `refuse` |
+| Weather only; not about air; not a province; days, hours or districts | adapter | `refuse` |
 | Outside the dates we have | adapter, tool | `refuse`, tool error |
 | Vague time ("geçen kış"), no city, a city Gemini missed, more than 4 cities | adapter | `ask` |
 | Unknown city, bad date or wrong type sent to a tool; no data; database busy | tool | MCP error with a reason in English |
@@ -69,7 +69,7 @@ Gemini : {"city": "Ankara", "time": "hangi ay", "intent": "air_quality"}
 Call   : air_summary(city="Ankara", start="2025-12-01", end="2026-11-30", group_by="month")
 Result : year mean 18.727; 12 month rows; highest is 2025-12 with 40.49
 ```
-The answer writer picks the highest month from `rows`.
+[assistant.py](demo/assistant.py) picks the highest month from `rows`.
 
 **"Astımım var, bugün koşuya çıkabilir miyim?"**
 ```
@@ -82,8 +82,8 @@ Call   : none
 `air(city VARCHAR, time TIMESTAMP, pm2_5 DOUBLE, pm10 DOUBLE)`: one row per city per hour, Türkiye local time without a zone, Turkish city names, µg/m³, `NULL` when missing. Everyone opens the file read-only, and it cannot be read while another program is writing to it.
 
 ## 8. The team decides
-1. Is this output from Gemini right, and who writes the final Turkish sentence?
+1. Is this output from Gemini right, and who writes the final Turkish sentence? My code uses fixed patterns ([assistant.py](demo/assistant.py)), so a model cannot change a number.
 2. Do tools read the database themselves (my code and the FastAPI plan) or ask the backend (Phase 3 draft, A.3)?
 3. No time given: use all the data and say so (my code), or ask?
-4. Do we answer "which city is the most polluted?" It needs a fourth value or field from Gemini.
+4. Do we answer "which city is the most polluted?" My code now does, from the words of the question, so Gemini needs no new field. Is that fine?
 5. Is the table in section 7 right, and when does Node-RED write to it?

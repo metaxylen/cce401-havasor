@@ -9,9 +9,9 @@ Example: "İstanbul mu daha kirli İzmir mi?" (Is Istanbul or Izmir more pollute
 2. **The adapter** ([demo/adapter.py](demo/adapter.py)) turns them into one tool call: `compare_cities` with two cities, a start date and an end date.
 3. **The MCP server** ([demo/server.py](demo/server.py)) checks the arguments and works out the means.
 4. **The data** ([demo/source.py](demo/source.py)) comes from the stored file, or from a DuckDB database.
-5. Numbers go back. Someone turns them into a Turkish sentence.
+5. Numbers go back. [demo/assistant.py](demo/assistant.py) puts them into a fixed Turkish sentence, with rows for a chart.
 
-Steps 1 and 2 are not connected to a real Gemini yet. My demo screen uses keyword matching instead ([demo/ask.py](demo/ask.py)).
+`assistant.ask(question)` runs all five steps and returns the fields that Tuğba's `/ask` needs. Step 1 ([demo/gemini.py](demo/gemini.py)) is written but not tried with a real key. Without a key, or if Gemini fails, fixed words read the question instead. My demo screen uses keyword matching instead ([demo/ask.py](demo/ask.py)).
 
 ## The three tools
 `air_summary` (one city), `compare_cities` (two to four), `air_map` (all provinces). All three only read. The model cannot write SQL; it can only choose a tool and give city names and dates.
@@ -33,6 +33,8 @@ From `alparslan/demo`, with [uv](https://docs.astral.sh/uv/):
 uv run python test_server.py     # the tools
 uv run python test_duckdb.py     # the tools on a DuckDB file
 uv run python test_adapter.py    # Gemini-like output to tool calls
+uv run python test_assistant.py  # the whole path, with a stand-in for Gemini
+uv run python check_examples.py  # ten answers, every number worked out again
 uv run python test_ask.py        # the demo's question matching
 uv run python test_data.py       # each province's data is from that province
 ```
@@ -42,5 +44,5 @@ To point the server at a database, set `HAVASOR_DB` to the file's path in the se
 ## What it cannot do
 - It has not been tried with real Gemini answers or with the team's database, which do not exist yet.
 - It does not remember earlier questions.
-- It does not answer "which city is the most polluted?" through the adapter.
+- It does not answer about a day, an hour, a district or a region such as the Black Sea coast.
 - A few time words are understood: a month, a season, a year, or a date written `YYYY-MM-DD`.

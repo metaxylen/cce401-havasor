@@ -68,8 +68,9 @@ def hours_expected(start: str, end: str) -> int:
 
 def means(days: list[tuple[str, float, float, int]]) -> dict[str, Any]:
     hours = sum(day[3] for day in days)
-    return {"pm2_5_mean": round(sum(d[1] for d in days) / hours, 3) if hours else None,
-            "pm10_mean": round(sum(d[2] for d in days) / hours, 3) if hours else None,
+    # Five digits, because a screen rounds again: 18.4503 once became 18.450 and then 18.4 instead of 18.5.
+    return {"pm2_5_mean": round(sum(d[1] for d in days) / hours, 5) if hours else None,
+            "pm10_mean": round(sum(d[2] for d in days) / hours, 5) if hours else None,
             "hours": hours}
 
 

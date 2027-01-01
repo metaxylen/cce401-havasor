@@ -18,7 +18,6 @@ import os
 from functools import cache
 from pathlib import Path
 
-import duckdb
 from mcp.server.mcpserver.exceptions import ToolError
 
 from names import CITIES
@@ -58,6 +57,11 @@ def check_columns(found: dict[str, str]) -> None:
 
 def read_duckdb(path: str) -> Days:
     """Open read-only, read, close. Nothing is kept open, so the loader can write between questions."""
+    # Imported here: in the team's setup duckdb is a separate group, and the stored file works without it.
+    try:
+        import duckdb
+    except ImportError:
+        raise ToolError("HAVASOR_DB is set, but the package duckdb is not installed.")
     try:
         with duckdb.connect(path, read_only=True) as db:
             check_columns(dict(db.execute(
